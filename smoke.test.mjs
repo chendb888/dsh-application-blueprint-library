@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {test} from 'node:test'
+import vm from 'node:vm'
+import {createHash} from 'node:crypto'
+import {spawnSync} from 'node:child_process'
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8')
+const pkg=JSON.parse(read('package.json'))
+const client=read('client.js')
+const zip=(path)=>{const r=spawnSync('python3',['-c','import sys,zipfile; sys.stdout.buffer.write(zipfile.ZipFile(\"catalog-snapshot.zip\").read(sys.argv[1]))',path],{maxBuffer:5*1024*1024}); assert.equal(r.status,0);return r.stdout};
+const catalog=JSON.parse(zip('catalog.json'))
+test('existing plugin and DSH slot identities are retained',()=>{
+  let registration
+  vm.runInNewContext(client,{URLSearchParams,location:{search:''},window:{__ModuleLoader__:{load:def=>{registration=def}}}})
+  assert.equal(registration.id,'@local/dsh-application-blueprint-library')
+  const plugin=registration.factory(()=>({}))
+  let slot
+  assert.equal(plugin.inject[0],'slots')
+  plugin.apply({slots:{inject(name,register){assert.equal(name,'conversation.view');register()},register(spec){slot=spec}}})
+  assert.equal(slot.id,'application-blueprint-library')
+  assert.equal(slot.label(),'图纸库')
+  assert.match(read('cordis.patch.yml'),/name: dsh-application-blueprint-library/)
+  assert.equal(pkg.name,'dsh-application-blueprint-library')
+})
+test('offline catalog, covers and published counts match',()=>{
+  const pack=JSON.parse(client.match(/const PACK=(\{[^\n]+\})\n/)[1])
+  const homepage=Buffer.from(pack.home,'base64').toString()
+  assert.equal(homepage,zip('index.html').toString())
+  const ids=[...homepage.matchAll(/data-master-id="([^"]+)"/g)].map(m=>m[1])
+  assert.deepEqual(ids.sort(),catalog.items.map(x=>x.id).sort())
+  assert.equal(ids.length,catalog.verifiedMasterCount)
+  for(const [id,cover] of Object.entries(pack.covers)){
+    const actual=Buffer.from(cover.data.split(',')[1],'base64')
+    const raw=zip('covers/'+cover.name)
+    assert.equal(createHash('sha256').update(actual).digest('hex'),createHash('sha256').update(raw).digest('hex'),id)
+  }
+})
+test('registry tarball has explicit allowlist',()=>{
+  assert.deepEqual(pkg.files,['index.js', 'client.js', 'icon.svg', 'cordis.patch.yml', 'README.md', 'GFDL-1.2.txt', 'GPL-2.txt', 'GPL-3.txt', 'MIT-2048.txt', 'original-cover-credits.json'])
+  assert.equal(pkg.publishConfig.access,'public')
+})

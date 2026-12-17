@@ -1,0 +1,7 @@
+node_modules/
+.npm/
+.npmrc
+.env*
+dist/
+*.tgz
+__pycache__/

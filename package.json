@@ -1,0 +1,56 @@
+{
+  "name": "dsh-application-blueprint-library",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "自动同步网站正式图纸目录的 DSH 插件",
+  "meta": {
+    "title": "应用开发图纸库",
+    "description": "自动同步分类、原版封面、图纸与源码入口，不改动看板。"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "client.js",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "GFDL-1.2.txt",
+    "GPL-2.txt",
+    "GPL-3.txt",
+    "MIT-2048.txt",
+    "original-cover-credits.json"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "node --test smoke.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chendb888/dsh-application-blueprint-library.git"
+  },
+  "homepage": "https://github.com/chendb888/dsh-application-blueprint-library#readme",
+  "bugs": {
+    "url": "https://github.com/chendb888/dsh-application-blueprint-library/issues"
+  },
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-application-blueprint-library
+      name: dsh-application-blueprint-library
+      config: {}

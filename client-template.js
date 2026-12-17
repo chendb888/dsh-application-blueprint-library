@@ -1,0 +1,228 @@
+window.__ModuleLoader__.load({
+  id:'@local/dsh-application-blueprint-library',
+  factory(require) {
+    'use strict'
+    const {createElement:h,useState,useEffect,useRef}=require('react')
+    const PACK=/* BUNDLED_SNAPSHOT */
+    const MIRROR='https://binbin888-ai-app-blueprint-library.static.hf.space'
+    const SITE='https://architecture-pattern-library.chendb8888.chatgpt.site'
+    const FEED=MIRROR+'/index.html'
+    const CACHE='dsh.application-blueprint-library.master.v2'
+    const PERIOD=300000, LIMIT=8*1024*1024
+    const idOK=x=>/^[a-z0-9][a-z0-9-]{0,79}$/.test(x||'')
+    const limitText=(s,n)=>String(s??'').trim().replace(/\s+/g,' ').slice(0,n)
+    const mirror=path=>FEED+'#'+encodeURIComponent(path)
+    const safeAttach=(href,id,ends)=>ends.some(f=>href==='/projects/'+id+'/'+f)
+    const text=(v, max)=>limitText(v?.textContent,max)
+    const base64Text=s=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
+    function inlineHome(body){
+      if(typeof body!=='string'||body.length>LIMIT)throw Error('unsupported response')
+      const m=body.match(/"\/index\.html"\s*:\s*"([A-Za-z0-9+/=]+)"/)
+      if(!m||m[1].length>2*1024*1024)throw Error('no published homepage')
+      return m[1]
+    }
+    function parseHome(encoded) {
+      if(typeof encoded!=='string'||encoded.length>2*1024*1024)throw Error('bad snapshot')
+      const tmp=document.createElement('template')
+      tmp.innerHTML=base64Text(encoded)
+      const root=tmp.content
+      const gameTotal=root.querySelector('[data-total-games]')
+      const blueTotal=root.querySelector('[data-total-blueprints]')
+      const main=root.querySelector('#master-library')
+      const counted=Number(gameTotal?.getAttribute('data-total-games'))
+      const master=Number(blueTotal?.getAttribute('data-total-blueprints'))
+      if(!main||!Number.isInteger(counted)||counted<1||counted>500||counted!==master)throw Error('invalid totals')
+      const seen=new Set(), genres=new Set()
+      const groups=[...main.querySelectorAll('section[data-master-group]')].map(g=>{
+        const key=g.getAttribute('data-master-group'), heading=g.querySelector('h3')
+        const label=limitText(heading?.firstChild?.textContent,50)
+        if(!idOK(key)||genres.has(key)||!label)throw Error('invalid category')
+        genres.add(key)
+        const items=[...g.querySelectorAll('article[data-master-id]')].map(a=>{
+          const id=a.getAttribute('data-master-id')
+          const name=text(a.querySelector('h2'),150)
+          const ref=a.querySelector('h2 a')?.getAttribute('href')
+          const img=a.querySelector('img')
+          const src=img?.getAttribute('src')??''
+          const match=src.match(/^\/original-cover-assets\/([a-zA-Z0-9][a-zA-Z0-9._-]{0,120}\.(?:png|jpe?g|webp))$/i)
+          const alts=[...a.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))
+          const archive=alts.find(u=>safeAttach(u,id,[id+'-master.zip']))
+          if(!idOK(id)||seen.has(id)||a.getAttribute('data-genre')!==key||!name||!safeAttach(ref,id,['index.html'])||!archive)throw Error('invalid item')
+          seen.add(id)
+          const lines=[...a.querySelectorAll('p')].filter(x=>!x.matches('.switch-links,.original-credit')).map(x=>text(x,650)).filter(Boolean).slice(0,4)
+          return {id,name,key,label,ref,archive,cover:match?.[1]??null,alt:limitText(img?.getAttribute('alt'),180),
+            credit:text(a.querySelector('.original-credit'),100),lines, search:limitText(a.getAttribute('data-search'),1800)}
+        })
+        if(!items.length)throw Error('empty category')
+        return {key,label,items}
+      })
+      if(seen.size!==counted)throw Error('mismatched count')
+      return {groups,total:counted}
+    }
+    function seed() {
+      const stock=parseHome(PACK.home)
+      try {
+        const entry=JSON.parse(localStorage.getItem(CACHE))
+        if(entry&&Number.isFinite(entry.checked))return {...parseHome(entry.encoded),mode:'cache',checked:entry.checked,encoded:entry.encoded}
+      } catch{}
+      return {...stock,mode:'stock',checked:0,encoded:PACK.home}
+    }
+    async function limitedText(response,limit) {
+      if(!response.ok)throw Error('status '+response.status)
+      const declared=Number(response.headers.get('Content-Length'))
+      if(declared>limit)throw Error('large response')
+      if(!response.body){
+        const body=await response.text()
+        if(body.length>limit)throw Error('large response')
+        return body
+      }
+      const reader=response.body.getReader(), decoder=new TextDecoder('utf-8',{fatal:true})
+      let bytes=0, result=''
+      try {
+        while(true) {
+          const {done,value}=await reader.read()
+          if(done)return result+decoder.decode()
+          bytes+=value.byteLength
+          if(bytes>limit)throw Error('large response')
+          result+=decoder.decode(value,{stream:true})
+        }
+      } finally { await reader.cancel().catch(()=>{}); reader.releaseLock() }
+    }
+    const css=`
+    .bl-sync{flex:1;height:100%;min-height:0;overflow:auto;background:var(--dsw-alias-bg-base,#10222a);color:var(--dsw-alias-label-primary,#edf8fa);font:16px/1.53 system-ui,sans-serif}
+    .bl-sync *{box-sizing:border-box}
+    .bl-sync .shell{width:min(100%,1210px);padding:clamp(14px,3vw,32px);margin:auto}
+    .bl-sync h1{font-size:clamp(25px,4vw,42px);line-height:1.2;margin:.2em 0}
+    .bl-sync h2,.bl-sync h3{line-height:1.24;margin:.4em 0}
+    .bl-sync p{margin:.4rem 0 .8rem;overflow-wrap:anywhere}
+    .bl-sync .muted{opacity:.84}
+    .bl-sync .row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.7rem 0}
+    .bl-sync .anchor,.bl-sync button,.bl-sync input{font:inherit;color:inherit;background:var(--dsw-alias-bg-layer-1,#1c343d);padding:.53rem .67rem;border:1px solid #4c6e78;border-radius:.55rem;min-height:42px}
+    .bl-sync button,.bl-sync .anchor{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+    .bl-sync button[aria-pressed="true"]{color:#052a25;background:#a1ebce;border-color:#a1ebce;font-weight:bold}
+    .bl-sync :is(button,a,input):focus-visible{outline:3px solid #f2cc8e;outline-offset:2px}
+    .bl-sync .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.9rem 0}
+    .bl-sync .stat,.bl-sync .card,.bl-sync .panel{background:var(--dsw-alias-bg-layer-1,#1b323b);border:1px solid #4c6e78;border-radius:.68rem;padding:.9rem;min-width:0}
+    .bl-sync .stat strong{display:block;color:#a2eed1;font-size:clamp(24px,4vw,38px)}
+    .bl-sync .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.7rem 0 1.3rem}
+    .bl-sync img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;border-radius:.4rem;background:#102028;color:#e4eff0}
+    .bl-sync .placeholder{aspect-ratio:4/3;display:grid;place-items:center;border:1px dashed #57757e;border-radius:.4rem}
+    .bl-sync a{color:#b0ebd3}
+    .bl-sync .credit{font-size:.88rem}
+    .bl-sync input[type=search]{width:100%;min-width:0}
+    .bl-sync section{margin-block:1.15rem}
+    @media(max-width:830px){.bl-sync .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:500px){.bl-sync .grid{grid-template-columns:1fr}}
+    `
+    const btn=(label,fn,extra={})=>h('button',{type:'button',onClick:fn,...extra},label)
+    const link=(url,label,extra={})=>h('a',{href:url,target:'_blank',rel:'noopener noreferrer',referrerPolicy:'no-referrer',...extra},label)
+    const action=(url,label,extra={})=>link(url,label,{className:'anchor',...extra})
+    const coverName=row=>row.cover&&MIRROR+'/site-cover-'+encodeURIComponent(row.cover)
+    function CardCover({row,online}){
+      const [failed,setFailed]=useState(null)
+      const saved=Object.hasOwn(PACK.covers,row.id)?PACK.covers[row.id]:null
+      const offline=saved?.name===row.cover?saved.data:null
+      const live=coverName(row)
+      const src=online&&live&&failed!==live?live:offline||(!online&&failed!==live?live:null)
+      if(!src)return h('div',{className:'placeholder'},'原版封面暂不可用')
+      return h('img',{src,alt:row.alt||row.name,loading:'lazy',referrerPolicy:'no-referrer',
+        onError:()=>{if(src===live)setFailed(live)}})
+    }
+    const norm=x=>String(x??'').normalize('NFKC').toLowerCase().trim()
+    function Library(){
+      const [state,setState]=useState(seed), [pending,setPending]=useState(false),[err,setErr]=useState(false)
+      const [filter,setFilter]=useState(''),[query,setQuery]=useState(''),[selected,setSelected]=useState('')
+      const busy=useRef(null), scroll=useRef(null)
+      async function sync(){
+        if(busy.current)return
+        const controller=new AbortController()
+        busy.current=controller;setPending(true)
+        const timeout=setTimeout(()=>controller.abort(),9000)
+        try {
+          const reply=await fetch(FEED+'?dshSync='+Date.now(),{credentials:'omit',cache:'no-store',signal:controller.signal,referrerPolicy:'no-referrer',redirect:'error'})
+          const encoded=inlineHome(await limitedText(reply,LIMIT)), catalog=parseHome(encoded)
+          if(controller.signal.aborted)return
+          const checked=Date.now()
+          try{localStorage.setItem(CACHE,JSON.stringify({encoded,checked}))}catch{}
+          setState({...catalog,mode:'online',checked,encoded})
+          setErr(false)
+        }catch{if(busy.current===controller)setErr(true)}
+        finally{clearTimeout(timeout);if(busy.current===controller){busy.current=null;setPending(false)}}
+      }
+      useEffect(()=>{
+        const visible=()=>{if(document.visibilityState!=='hidden')sync()}
+        sync()
+        const interval=setInterval(visible,PERIOD)
+        window.addEventListener('focus',visible)
+        window.addEventListener('online',visible)
+        document.addEventListener('visibilitychange',visible)
+        return ()=>{
+          clearInterval(interval)
+          window.removeEventListener('focus',visible)
+          window.removeEventListener('online',visible)
+          document.removeEventListener('visibilitychange',visible)
+          const req=busy.current;busy.current=null;req?.abort()
+        }
+      },[])
+      const groups=state.groups
+      const live=state.mode==='online'
+      const hasKey=groups.some(g=>g.key===filter)
+      const active=hasKey?filter:''
+      const choose=id=>{setSelected(id);if(scroll.current)scroll.current.scrollTop=0}
+      const row=groups.flatMap(g=>g.items).find(x=>x.id===selected)
+      const needle=norm(query)
+      const filtered=groups.filter(g=>!active||g.key===active).map(g=>({...g,matches:g.items.filter(x=>norm([x.name,x.id,x.label,x.search,...x.lines].join(' ')).includes(needle))}))
+      const shown=filtered.reduce((n,g)=>n+g.matches.length,0)
+      const date=state.checked?new Date(state.checked).toLocaleString():''
+      const status=pending?'正在检查网站更新…':err?
+        (state.checked?'网站暂不可达 · 已保留上次同步目录 '+date:'网站暂不可达 · 显示安装包内的离线快照'):
+        live?'已同步网站公开镜像 · '+date:state.checked?'上次同步目录 · '+date:'安装包内的离线快照'
+      function card(x) {
+        return h('article',{key:x.id,className:'card'},
+          h(CardCover,{row:x,online:live}),
+          x.credit&&h('p',{className:'credit'},link(mirror('/cover-sources.html#'+x.id),x.credit)),
+          h('h3',null,x.name),...x.lines.map((s,i)=>h('p',{key:i,className:'muted'},s)),
+          btn('查看图纸',()=>choose(x.id),{'aria-label':'查看图纸：'+x.name}))
+      }
+      return h('div',{className:'bl-sync',ref:scroll},h('style',null,css),
+        h('div',{className:'shell'},
+          row?h('div',null,
+            btn('返回分类',()=>choose('')),h('h1',null,row.name),h('p',{className:'muted'},row.label+' · 已验证的整作图纸'),
+            h('section',{className:'panel'},h(CardCover,{row,online:live}),...row.lines.map((s,i)=>h('p',{key:i},s)),
+              row.credit&&h('p',null,link(mirror('/cover-sources.html#'+row.id),row.credit))),
+            h('div',{className:'row'},
+              action(mirror(row.ref),'查看完整工程图纸'),
+              action(MIRROR+'/'+row.id+'-master.zip','下载总图纸 ZIP（含 DSH 任务）'),
+              action(mirror(row.ref+'#source-crosswalk'),'原版源码对照'),
+              action(mirror('/rebuilds.html'),'复建验收证据'),
+              action(SITE+row.ref,'原站详情')),
+            h('p',{className:'muted'},'总图纸包内含 blueprint.json。请在新项目按需导入任务，插件不会覆盖现有看板。')):
+          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块'),h('h1',null,'应用开发图纸库'),
+            h('p',{className:'muted'},'一个游戏，一张完整图纸。网站发布后自动刷新目录，不用再导入 JSON。'),
+            h('div',{className:'stats'},
+              h('div',{className:'stat'},'已正式收录游戏',h('strong',null,state.total+' 款')),
+              h('div',{className:'stat'},'完整可复现图纸',h('strong',null,state.total+' 张'))),
+            h('div',{className:'row'},
+              btn('立即同步',sync,{disabled:pending}),
+              action(mirror('/index.html#master-library'),'打开网站分类'),
+              action(SITE+'/#master-library','打开原站')),
+            h('p',{role:'status','aria-live':'polite',className:'muted'},status),
+            h('nav',{className:'row','aria-label':'按游戏类型筛选'},
+              btn('全部游戏 '+state.total+' 款',()=>setFilter(''),{'aria-pressed':!active}),
+              ...groups.map(g=>btn(g.label+' '+g.items.length+' 款',()=>setFilter(g.key),{key:g.key,'aria-pressed':active===g.key}))),
+            h('input',{type:'search','aria-label':'搜索游戏、玩法或模块',placeholder:'搜索游戏、玩法或模块',value:query,onChange:e=>setQuery(e.target.value)}),
+            h('p',{className:'muted','aria-live':'polite'},'当前显示 '+shown+' 款 · '+shown+' 张图纸'),
+            shown?filtered.filter(g=>g.matches.length).map(g=>h('section',{key:g.key},
+              h('h2',null,g.label+' · '+g.matches.length+' 款 / '+g.matches.length+' 张图纸'),
+              h('div',{className:'grid'},...g.matches.map(card)))):h('p',{className:'panel'},'没有符合条件的图纸。试试其他关键词或选择全部游戏。'))))
+    }
+    return {
+      inject:['slots'],
+      apply(ctx){
+        if(new URLSearchParams(location.search).has('pbembed'))return
+        ctx.slots.inject('conversation.view',()=>ctx.slots.register(
+          {name:'conversation.view',id:'application-blueprint-library',order:30,label:()=> '图纸库'},Library))
+      }
+    }
+  }
+})

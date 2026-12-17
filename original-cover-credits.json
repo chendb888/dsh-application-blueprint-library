@@ -1,0 +1,234 @@
+{
+  "2048": {
+    "title": "2048",
+    "url": "/original-cover-assets/2048-original.png",
+    "alt": "2048 原版游戏的进行中棋盘",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版游戏截图",
+    "source": "https://commons.wikimedia.org/wiki/File:2048_Screenshot.png",
+    "credit": "Gabriele Cirulli",
+    "licenses": [
+      [
+        "MIT",
+        "/original-cover-assets/MIT-2048.txt"
+      ]
+    ],
+    "rights_reference": "https://github.com/gabrielecirulli/2048",
+    "notes": "原件直接展示",
+    "sha256": "fda05378852e68a61e1607cf91082ec774356078c5c4af64e5684c50a40b9d6f",
+    "size": [
+      548,
+      549
+    ]
+  },
+  "blobby-volley-2": {
+    "title": "Blobby Volley 2",
+    "url": "/original-cover-assets/blobby-volley-2-original.png",
+    "alt": "原版 Blobby Volley 2：沙滩场上的双人排球",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版游戏截图",
+    "source": "https://commons.wikimedia.org/wiki/File:Blobby_volley_2_alpha_6.png",
+    "credit": "Feil0ng；游戏：Blobby Volley 2 开发者",
+    "licenses": [
+      [
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ]
+    ],
+    "rights_reference": "https://github.com/danielknobe/blobbyvolley2",
+    "notes": "0.6 Alpha，原件直接展示；底层游戏许可见源图说明。",
+    "sha256": "35bc3b1e62ef2e45771046bea6b02415de61bee98a204afe36585f1de08d8e5a",
+    "size": [
+      797,
+      599
+    ]
+  },
+  "gnome-mines": {
+    "title": "GNOME Mines",
+    "url": "/original-cover-assets/gnome-mines-original.png",
+    "alt": "GNOME Mines 官方截图：展开的数字格、未开格和旗标",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版游戏截图",
+    "source": "https://github.com/GNOME/gnome-mines/blob/9bfc741315d9a26f7174e93fe1a4183c47bf5708/data/screenshot.png",
+    "credit": "The GNOME Project",
+    "licenses": [
+      [
+        "GPL-3.0-or-later",
+        "/original-cover-assets/GPL-3.txt"
+      ]
+    ],
+    "rights_reference": "https://github.com/GNOME/gnome-mines/tree/9bfc741315d9a26f7174e93fe1a4183c47bf5708",
+    "notes": "上游固定提交中 data/screenshot.png 的原件。",
+    "sha256": "ae66164b9fa4bb457991ecb655c9d09145814ae5db86f7a98a9a2e6e2b2fae96",
+    "size": [
+      872,
+      780
+    ]
+  },
+  "iagno": {
+    "title": "Iagno",
+    "url": "/original-cover-assets/iagno-original.png",
+    "alt": "GNOME Reversi / Iagno 原版的绿色黑白翻棋棋盘",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版游戏截图",
+    "source": "https://github.com/GNOME/iagno/blob/0fc95715a3f14e314a15c865bf4a03ec2982c44b/data/screenshot.png",
+    "credit": "The GNOME Project",
+    "licenses": [
+      [
+        "GPL-3.0-or-later",
+        "/original-cover-assets/GPL-3.txt"
+      ]
+    ],
+    "rights_reference": "https://github.com/GNOME/iagno/blob/0fc95715a3f14e314a15c865bf4a03ec2982c44b/COPYING.images",
+    "notes": "上游原档；COPYING.images 将未单列的图片沿用应用许可。",
+    "sha256": "606b3e7fc665b2ce326d64b8bea0ea974a5f50bc271d327751eb8531a883997f",
+    "size": [
+      1850,
+      1936
+    ]
+  },
+  "kalah": {
+    "title": "Kalah",
+    "url": "/original-cover-assets/kalah-original.jpg",
+    "alt": "真实的 Kalaha 木制播棋棋盘和棋子",
+    "kind": "physical-board-photograph",
+    "caption": "Kalah 实体棋盘实拍",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalaha.jpg",
+    "credit": "Matěj Baťha",
+    "licenses": [
+      [
+        "CC BY-SA 2.5",
+        "https://creativecommons.org/licenses/by-sa/2.5/"
+      ]
+    ],
+    "rights_reference": "https://github.com/torlenor/kalah",
+    "notes": "实体棋盘实拍，不是 Python 项目的截图；用来源页面的当前版本，网站未另改。",
+    "sha256": "74bc7a80e0c9b8ac3002386aee01a6b25b1e9957f95c9a47b18272f523bb45e1",
+    "size": [
+      2392,
+      1793
+    ]
+  },
+  "kbreakout": {
+    "title": "KBreakOut",
+    "url": "/original-cover-assets/kbreakout-original.png",
+    "alt": "KDE KBreakOut 原版打砖块关卡，可见挡板、球和砖块",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版游戏截图",
+    "source": "https://github.com/KDE/kbreakout/blob/a41e226c6d92231eefa3d6c94c36f8fd7c2cb45c/doc/gameboard.png",
+    "credit": "Fela Winkelmolen / KDE KBreakOut 手册",
+    "licenses": [
+      [
+        "GFDL 1.2 或更新版",
+        "/original-cover-assets/GFDL-1.2.txt"
+      ]
+    ],
+    "rights_reference": "https://github.com/KDE/kbreakout/blob/a41e226c6d92231eefa3d6c94c36f8fd7c2cb45c/doc/index.docbook",
+    "notes": "取同一提交的手册截图原件，未改。许可文本随图提供。",
+    "sha256": "c3f12b5da5e5856715c6ceb0eb512e682dafac444cd53e123bd58db42223381d",
+    "size": [
+      782,
+      563
+    ]
+  },
+  "knetwalk": {
+    "title": "KNetWalk",
+    "url": "/original-cover-assets/knetwalk-original.png",
+    "alt": "原版 KNetWalk 的高难度网络接线棋盘",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版游戏截图",
+    "source": "https://commons.wikimedia.org/wiki/File:Knetwalk_very_hard.png",
+    "credit": "Razimantv；游戏：KDE KNetWalk 开发者",
+    "licenses": [
+      [
+        "截图作者公版声明",
+        "https://commons.wikimedia.org/wiki/File:Knetwalk_very_hard.png#Licensing"
+      ],
+      [
+        "原游戏 GPL-2.0-or-later",
+        "/original-cover-assets/GPL-2.txt"
+      ]
+    ],
+    "rights_reference": "https://invent.kde.org/games/knetwalk/-/tree/58df06dcfffaf1ccb5ed2bd1b7bd891e4781f937",
+    "notes": "原档直接展示；截图作者的公版声明不改变底层游戏美术的许可。",
+    "sha256": "65a0b39df7d3e7f069a97de78b699c6f05a7cf9ebc782918d270438e2067faad",
+    "size": [
+      1024,
+      768
+    ]
+  },
+  "supertux": {
+    "title": "SuperTux",
+    "url": "/original-cover-assets/supertux-original.png",
+    "alt": "SuperTux 0.6.3 原版关卡「Something fishy」的操作画面",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版游戏截图",
+    "source": "https://commons.wikimedia.org/wiki/File:Super_Tux_-_Something_fishy_2023.05.14_-_15.48.44.99.png",
+    "credit": "SuperTux Development Team；关卡 Matr1x；截图 PantheraLeo1359531",
+    "licenses": [
+      [
+        "GPL-3.0-or-later",
+        "/original-cover-assets/GPL-3.txt"
+      ],
+      [
+        "关卡 CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ]
+    ],
+    "rights_reference": "https://github.com/SuperTux/supertux/tree/v0.6.3",
+    "notes": "使用 Wikimedia 提供的 1280 像素版本，未另裁切、绘制。",
+    "sha256": "88cd4417092359dba590772a793a28eb61addc3598f9f0f172d7ae9ccc7e243e",
+    "size": [
+      1280,
+      720
+    ]
+  },
+  "tuxtype": {
+    "title": "Tux Typing",
+    "url": "/original-cover-assets/tuxtype-original.png",
+    "alt": "Tux Typing 2 原版打字关卡，企鹅、下落字母与冰山背景",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版游戏截图",
+    "source": "https://commons.wikimedia.org/wiki/File:Tux_typing_2_screen_shot_1.png",
+    "credit": "截图 Michael Reschke；冰山背景 IlyaHaykinson",
+    "licenses": [
+      [
+        "截图 CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ],
+      [
+        "背景 CC BY 2.0",
+        "https://creativecommons.org/licenses/by/2.0/"
+      ]
+    ],
+    "rights_reference": "https://commons.wikimedia.org/wiki/File:Glacial_iceberg_in_Argentina.jpg",
+    "notes": "原件直接展示。冰山背景单独保留作者和许可。",
+    "sha256": "58e29d985f65469aaf03886e2125d7f6b38c9dfd6af4d53c86f9d968b6925d7c",
+    "size": [
+      640,
+      480
+    ]
+  },
+  "flare": {
+    "title": "Flare: Empyrean Campaign",
+    "url": "/original-cover-assets/flare-original.jpg",
+    "alt": "Flare: Empyrean Campaign 官方原版等距动作战斗截图",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版游戏截图",
+    "source": "https://github.com/flareteam/flare-game/blob/4f2ae54b6c67f54d70d98bf17dfa29e49ada5883/distribution/screenshot1.jpg",
+    "credit": "Flare Team / Clint Bellanger 与贡献者",
+    "licenses": [
+      [
+        "CC BY-SA 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ]
+    ],
+    "rights_reference": "https://github.com/flareteam/flare-game/blob/4f2ae54b6c67f54d70d98bf17dfa29e49ada5883/README#L15-L25",
+    "notes": "原仓 README 引用的截图原件，未改。",
+    "sha256": "16ec3934311a935c638b4902e5405d38fc91f26696742839012503ee766fd95b",
+    "size": [
+      640,
+      480
+    ]
+  }
+}
