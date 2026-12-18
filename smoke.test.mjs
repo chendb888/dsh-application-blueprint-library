@@ -12,7 +12,7 @@ const catalog=JSON.parse(zip('catalog.json'))
 test('existing plugin and DSH slot identities are retained',()=>{
   let registration
   vm.runInNewContext(client,{URLSearchParams,location:{search:''},window:{__ModuleLoader__:{load:def=>{registration=def}}}})
-  assert.equal(registration.id,'@local/dsh-application-blueprint-library')
+  assert.equal(registration.id,'dsh-application-blueprint-library')
   const plugin=registration.factory(()=>({}))
   let slot
   assert.equal(plugin.inject[0],'slots')
@@ -38,4 +38,15 @@ test('offline catalog, covers and published counts match',()=>{
 test('registry tarball has explicit allowlist',()=>{
   assert.deepEqual(pkg.files,['index.js', 'client.js', 'icon.svg', 'cordis.patch.yml', 'README.md', 'GFDL-1.2.txt', 'GPL-2.txt', 'GPL-3.txt', 'MIT-2048.txt', 'original-cover-credits.json', 'context.js', 'board-contract.js'])
   assert.equal(pkg.publishConfig.access,'public')
+})
+
+// The real DSH loader resolves client graph rows by the manifest package name.
+import {readFileSync as packageRead} from 'node:fs'
+import {strict as packageAssert} from 'node:assert'
+import {test as packageTest} from 'node:test'
+packageTest('client registers exactly its npm package name with the host',()=>{
+ const m = JSON.parse(packageRead(new URL('./package.json',import.meta.url),'utf8'))
+ const c = packageRead(new URL('./client.js',import.meta.url),'utf8')
+ packageAssert.equal(c.match(/\bid:\s*['"]([^'"]+)['"]/)[1],m.name)
+ packageAssert.ok(c.includes('插件 '+m.version))
 })
