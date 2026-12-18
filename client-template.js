@@ -398,7 +398,7 @@ window.__ModuleLoader__.load({
                 h('textarea',{readOnly:true,rows:5,'aria-label':'经核对的导入指令',style:{width:'100%',marginTop:8},value:handoff.instruction})):null,
               h('p',{className:'muted'},'导入后的任务默认待人工确认。任务读取范围与模型需要读的图纸资料分开；网页更新不会静默改变已导入的版本。')
             )):
-          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块 · 插件 0.3.4'),h('h1',null,'应用开发图纸库'),
+          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块 · 插件 0.3.5-rc.1'),h('h1',null,'应用开发图纸库'),
             h('p',{className:'muted'},'一个游戏，一张完整图纸。网站发布后自动刷新目录，不用再导入 JSON。'),
             h('div',{className:'stats'},
               h('div',{className:'stat'},'已正式收录游戏',h('strong',null,state.total+' 款')),

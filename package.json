@@ -1,6 +1,6 @@
 {
   "name": "dsh-application-blueprint-library",
-  "version": "0.3.4",
+  "version": "0.3.5-rc.1",
   "type": "module",
   "description": "同步正式图纸，并把固定游戏资料交给 DSH 看板与模型",
   "meta": {
@@ -41,7 +41,7 @@
   },
   "scripts": {
     "build": "python3 build.py",
-    "test": "node --test smoke.test.mjs context.test.mjs"
+    "test": "node --test smoke.test.mjs context.test.mjs redirect.test.mjs"
   },
   "repository": {
     "type": "git",
