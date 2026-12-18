@@ -230,5 +230,1201 @@
       640,
       480
     ]
+  },
+  "wesnoth": {
+    "title": "韦诺之战",
+    "url": "/original-cover-assets/wesnoth-original.jpg",
+    "alt": "原版六角战场",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版实机 1.12.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Battle_for_wesnoth_version_1.12.0_screenshot.jpg",
+    "credit": "Battle for Wesnoth developers",
+    "licenses": [
+      [
+        "GNU GPL v2 或更新版本",
+        "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+      ]
+    ],
+    "rights_reference": "https://commons.wikimedia.org/wiki/File:Battle_for_wesnoth_version_1.12.0_screenshot.jpg",
+    "notes": "原图未修改；截图版本与源码分析 1.18.0 不同",
+    "sha256": "d5bd3cc31a597f7fc2018b7df5c10278e0eb55bd59e7e0a9a5bd6ea5707cf264",
+    "size": [
+      1280,
+      768
+    ]
+  },
+  "supertuxkart": {
+    "title": "超级企鹅卡丁车",
+    "url": "/original-cover-assets/supertuxkart-original-0.6.2.png",
+    "alt": "原版竞速赛，赛车、圈数、速度表与名次",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版 0.6.2 实机（源码研究版本为 1.5）",
+    "credit": "原版实机截图 0.6.2 · RJaguar3；游戏开发团队；雪地赛道 Canis Lupus；速度表 Andreas Billing、企鹅图标 Enrico Billing",
+    "source": "https://commons.wikimedia.org/wiki/File:Supertuxkarthud.png",
+    "licenses": [
+      [
+        "画面文件 GNU GPL 2 或后版",
+        "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+      ],
+      [
+        "底层速度表与企鹅图标 CC BY-SA 3.0 德国",
+        "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+      ]
+    ],
+    "rights_reference": "https://sourceforge.net/projects/supertuxkart/files/SuperTuxKart/0.6.2/",
+    "notes": "原图未修改。历史原版目录分别列有赛车、雪地赛道和贴图的许可；界面与署名保留，不把截图许可扩张到其他素材。",
+    "size": [
+      800,
+      600
+    ],
+    "sha256": "757f3fd5c248ad531f32b22dac0785e217eddef2bcdb80d32d96b80d4b64b431"
+  },
+  "neverball": {
+    "title": "倾斜滚球",
+    "url": "/original-cover-assets/neverball-original.jpg",
+    "alt": "Neverball 原版实机：棋盘纹滚珠、金币、出口和计时",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版历史实机（2006 年已公开，具体版本未标注）",
+    "credit": "原版实机截图 · 罗伯特·库伊马（Robert Kooima）；维基共享资源上传者 Bayo",
+    "source": "https://commons.wikimedia.org/wiki/File:Neverball_-_3.jpg",
+    "licenses": [
+      [
+        "原图文件 GNU GPL v2 或更新版本",
+        "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
+      ]
+    ],
+    "rights_reference": "https://commons.wikimedia.org/wiki/File:Neverball_-_3.jpg",
+    "notes": "原图未修改，文件页来源为当时官方主页及开发者，具体实机版本未标注。源码分析固定在较后的 1.6.0；此处不根据新版本许可扩张图的权利。",
+    "size": [
+      512,
+      384
+    ],
+    "sha256": "54ecb839419976c4d69de6ff16e7d5cb1e0b7a47975e598071b691d5bdb943d0"
+  },
+  "stepmania": {
+    "title": "StepMania",
+    "url": "/original-cover-assets/stepmania-original.png",
+    "alt": "StepMania 历史开发版原版比赛",
+    "kind": "upstream-gameplay-screenshot",
+    "caption": "原版实机 CVS 20070726；源码参考 v5.0.12",
+    "credit": "原版历史实机 · WikiLeon；Chris Danford 与 StepMania 开发团队；瓢虫背景为公有领域",
+    "source": "https://commons.wikimedia.org/wiki/File:StepMania_4_Gameplay.png",
+    "licenses": [
+      [
+        "图片文件 MIT",
+        "https://opensource.org/license/mit"
+      ],
+      [
+        "瓢虫背景图公有领域",
+        "https://commons.wikimedia.org/wiki/File:Ladybug.jpg"
+      ]
+    ],
+    "notes": "原图未改变，不包含或分发画面所示的音乐和谱面",
+    "size": [
+      640,
+      480
+    ],
+    "external_asset": true,
+    "sha256": "2a05bcaf2862e90fa592b026d4d31019e15fa66153c04117131226a2b0a2a0a9"
+  },
+  "lix": {
+    "url": "/original-cover-assets/lix-original.png",
+    "source": "https://www.lixgame.com/img/lix-d-screenshot.png",
+    "creatorSite": "https://www.lixgame.com/",
+    "credit": "Lix 官方实机画面，关卡 Any Way You Want（Insane Steve）；原版精灵、图块和关卡见上游 CC0 声明。截屏不含独立字体或音乐文件。",
+    "license": "CC0 1.0：画面内图块、精灵、关卡",
+    "licenseSource": "https://github.com/SimonN/LixD/blob/f1e805048fe439a4a0e9cc650c613713ababac8b/doc/copying.txt",
+    "sha256": "4268205276f5ffdde71f02cb45882840996f670d1727851c2066209f8f685e12"
+  },
+  "openttd": {
+    "url": "/original-cover-assets/openttd-original.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Map_and_Town_of_OpenTTD_14.1.png",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Map_and_Town_of_OpenTTD_14.1.png",
+    "credit": "OpenTTD 14.1 原版运营实机，Saimmx 截图（CC0）；Moriarty 的 Korea and Japan 地图（CC BY 3.0）；OpenTTD／OpenGFX 画面按原文件页标注为 GPL-2.0-or-later。图像未改动，原版源码参考固定为 15.3。",
+    "license": "CC0 1.0（截图贡献）；CC BY 3.0（地图）；GPL-2.0-or-later（画面中上游游戏/基本图形）",
+    "licenseSource": "https://commons.wikimedia.org/wiki/File:Map_and_Town_of_OpenTTD_14.1.png",
+    "attribution": [
+      "Saimmx（截图）",
+      "Moriarty（地图）",
+      "OpenTTD 和 OpenGFX 团队（游戏画面）"
+    ],
+    "mapLicense": "https://creativecommons.org/licenses/by/3.0/",
+    "baseGraphicsSource": "https://github.com/OpenTTD/OpenGFX",
+    "gpl": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "screenshotLicense": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "6486ea0f036aae225638d599951d1e590e30147268c5c55f700b634ba2dfea54"
+  },
+  "open-adventure": {
+    "url": "/original-cover-assets/open-adventure-original.png",
+    "source": "/projects/open-adventure/original-terminal-transcript.txt",
+    "credit": "运行原版 Open Adventure 1.22 得到的实际终端文字，仅调整封面排版；非原版美术或复建示意。文字与程序见 BSD-2-Clause。",
+    "license": "BSD-2-Clause",
+    "licenseSource": "https://gitlab.com/esr/open-adventure/-/blob/e6160529e70a8c7a06b9a5f190d69aa35c4c62f5/COPYING",
+    "sha256": "a60f8c784508cd464a49f1f9b1c60219917d28609c30ea39af7277997a11aab2"
+  },
+  "the-powder-toy": {
+    "url": "/original-cover-assets/the-powder-toy-original.png",
+    "source": "https://commons.wikimedia.org/wiki/File:PowderToy01.png",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/6e/PowderToy01.png",
+    "credit": "The Powder Toy 原版粒子实验实机（2012，Longbyte1 截图，游戏原作者 Skylark；GPL-2.0-or-later），原图未改。不是本库砂水网页的画面。",
+    "license": "GPL-2.0-or-later",
+    "licenseSource": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "sha256": "c82ef42347565be18c878ab8c7e341587213e6abe3d9697dd3b23c94633f18a9"
+  },
+  "freeorion": {
+    "url": "/original-cover-assets/freeorion-original.jpg",
+    "source": "https://commons.wikimedia.org/w/index.php?title=File:FreeOrionGalaxymap.jpg&oldid=1260612118",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f4/FreeOrionGalaxymap.jpg",
+    "credit": "FreeOrion Developers：FreeOrion v0.3.9 第 26 回合实机星图（2009-04-24），CC BY-SA 3.0，未修改。源码参考为 v0.5.1.2。",
+    "license": "CC BY-SA 3.0",
+    "licenseSource": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "60c9d8dfa8fed169337dcacc4a518432e0c202a7e81a7e92bf3d76b5c47440e0"
+  },
+  "minetest-game": {
+    "url": "/original-cover-assets/minetest-game-original.png",
+    "source": "https://commons.wikimedia.org/w/index.php?title=File:Minetest_screenshot_2.png&oldid=616535865",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/98/Minetest_screenshot_2.png",
+    "credit": "Kotolegokot，Minetest 0.4.4-d1 历史实机（2013），CC BY-SA 3.0，原图未改。不是 2026 年滚动版本。",
+    "license": "CC BY-SA 3.0",
+    "licenseSource": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "fc01c0f9e7b92982122b5202eb45cc296f4728ba6e31e081c70d43d2ecb566d8"
+  },
+  "frozen-bubble": {
+    "url": "/original-cover-assets/frozen-bubble-original.png",
+    "source": "https://commons.wikimedia.org/w/index.php?title=File:Frozen_Bubble.png&oldid=1262358189",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Frozen_Bubble.png",
+    "credit": "Frozen-Bubble Team 原版 Level 7 实机（2006）；企鹅 Ayo73、气泡 Amaury；GPL 第2版，原图未改。非 2.2.0 验收截图。",
+    "license": "GPL-2.0",
+    "licenseSource": "/projects/frozen-bubble/GPL-2.0.txt",
+    "sha256": "b0c7216ffca5496eb599a274bb2cd2eb0bc251cf2afd1f5f337b003b0562164b"
+  },
+  "lincity-ng": {
+    "url": "/original-cover-assets/lincity-ng-original.png",
+    "source": "https://github.com/lincity-ng/lincity-ng/blob/6f6ffe2c8c5558b3d68ed6b4b8f68721817c3792/contrib/screenshots/screenshot-1.png",
+    "original": "https://raw.githubusercontent.com/lincity-ng/lincity-ng/6f6ffe2c8c5558b3d68ed6b4b8f68721817c3792/contrib/screenshots/screenshot-1.png",
+    "credit": "LinCity-NG 项目团队原版港口城市实机（2025 年 Eri the Switch 归档），CC BY-SA 2.0，原图未改；不是 2.15.0 的拍摄证明。",
+    "license": "CC BY-SA 2.0",
+    "licenseSource": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sha256": "488e5868ebbc7f98c83e62e182eca0503c9e4252492b7cd089131adaa8f547d4"
+  },
+  "tuxfootball": {
+    "title": "Tux Football",
+    "url": "/original-cover-assets/tuxfootball-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《双湾纸球》实机画面",
+    "source": "/projects/tuxfootball/index.html",
+    "upstreamReferenceOnly": "https://tuxfootball.sourceforge.net/content/gallery/Screenshots/new-skin.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "2b5ca809cb722d97f4ff8ef4e25d94645a08ed52a9ba2819755038a4c277df66",
+    "size": [
+      1100,
+      840
+    ]
+  },
+  "kgoldrunner": {
+    "title": "KGoldrunner",
+    "url": "/original-cover-assets/kgoldrunner-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "实际浏览器离线验收截图",
+    "source": "/projects/kgoldrunner/index.html",
+    "upstreamReferenceOnly": "https://cdn.kde.org/screenshots/kgoldrunner/kgoldrunner.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "5cf95ec437f0400e44620d42ed870c2d18be209614f563fbba82223448aac588",
+    "size": [
+      1100,
+      950
+    ]
+  },
+  "stunt-rally": {
+    "title": "Stunt Rally",
+    "url": "/original-cover-assets/stunt-rally-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《岔门试车册》实现 A 在路径中途恢复并继续时的实际截图，非 Stunt Rally 原版。",
+    "source": "/projects/stunt-rally/index.html",
+    "upstreamReferenceOnly": "https://github.com/stuntrally/stuntrally3/blob/add812a3da547313ca5cf29d8984ffd10ec25ada/docs/Features.md#L28-L39",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "8483d2c8f4382ba997478e8afde076563f2bc4216afcfd1e3c9b8b9d81c616af",
+    "size": [
+      1080,
+      920
+    ]
+  },
+  "kdiamond": {
+    "title": "KDiamond",
+    "url": "/original-cover-assets/kdiamond-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《晶格接续》实现 A 连锁路线第一盘第一波结算后的真实截图，非 KDiamond 原版。",
+    "source": "/projects/kdiamond/index.html",
+    "upstreamReferenceOnly": "https://cdn.kde.org/screenshots/kdiamond/kdiamond.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "30a793f991756bc51e53c446e25ccd69e1e48467e9a254279b8bf333e7d30c58",
+    "size": [
+      577,
+      737
+    ]
+  },
+  "pioneers": {
+    "title": "Pioneers",
+    "url": "/original-cover-assets/pioneers-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《六角渡市》实现 A 第三图换货路线交割前的实机画面；不是 Pioneers 原版。",
+    "source": "/projects/pioneers/index.html",
+    "upstreamReferenceOnly": "https://pio.sourceforge.net/screenshots0.11.html",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "98f3d3f7aa70b35181e87d178264439fff232c85f0c82fc1f8cd4ef602b6bcac",
+    "size": [
+      1034,
+      582
+    ]
+  },
+  "kolf": {
+    "title": "Kolf",
+    "url": "/original-cover-assets/kolf-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《弧庭三穴》独立实现 A 第二洞反弹路线球正滚动的实机截图；非 KDE Kolf 原版。",
+    "source": "/projects/kolf/index.html",
+    "upstreamReferenceOnly": "https://cdn.kde.org/screenshots/kolf/kolf.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "5080b835be0f13ae0d31a0bd8c077fb640bccb3266109e5c2f0b8c6cc89c1b6d",
+    "size": [
+      603,
+      426
+    ]
+  },
+  "veloren": {
+    "title": "Veloren",
+    "url": "/original-cover-assets/veloren-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《苔谷学徒》独立实现 A 第二章核实目录与证人后的实际游玩画面；非 Veloren 原版。",
+    "source": "/projects/veloren/index.html",
+    "upstreamReferenceOnly": "https://veloren.net/blog/devblog-240/#screenshots",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "6f26c6924dbe402eda545dee569311f522b34694e75fa74d198b81345c8fe3a3",
+    "size": [
+      1087,
+      407
+    ]
+  },
+  "supertuxparty": {
+    "title": "Super Tux Party",
+    "url": "/original-cover-assets/supertuxparty-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《朋友邮局派对》独立实现 A 第一章，实际完成四次轮转后正在翻牌，非 Super Tux Party 原版。",
+    "source": "/projects/supertuxparty/index.html",
+    "upstreamReferenceOnly": "https://gitlab.com/SuperTuxParty/SuperTuxParty/-/blob/6c80c673350fb4d6e89a9969e566d778f7a08280/README.md",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "b41450b80d182784ddfb363871e036e64d5606b53c1d8dc8183dad4dcc4c6ab8",
+    "size": [
+      998,
+      1102
+    ]
+  },
+  "xmoto": {
+    "title": "X-Moto",
+    "url": "/original-cover-assets/xmoto-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "原创《双轮莓径》实现 A 第三赛段捷径第 2 拍实际游玩；非 X-Moto 原版。",
+    "source": "/projects/xmoto/index.html",
+    "upstreamReferenceOnly": "https://wiki.xmoto.tuxfamily.org/index.php?title=Screenshots",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "04376d5d0b7fc88c710764cddf62d92604bfb6fab7e2df8ea300133a7d63d104",
+    "size": [
+      954,
+      465
+    ]
+  },
+  "oolite": {
+    "title": "Oolite",
+    "url": "/original-cover-assets/oolite-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《环港回执》独立实现 A 第三港手动路线第 6 拍的实际场景，非 Oolite 原版。",
+    "source": "/projects/oolite/index.html",
+    "upstreamReferenceOnly": "https://github.com/OoliteProject/oolite/blob/dd117d31c2f0e756d478e64584120d3d5cbf64d8/README.md",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "09a79cd74c28d8e24f1ef3242ecf4271a1cd40597bbb36781de251f865f6fff0",
+    "size": [
+      954,
+      529
+    ]
+  },
+  "opentaiko": {
+    "title": "OpenTaiko",
+    "url": "/original-cover-assets/opentaiko-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "原创独立 B 第一场第二枚音纹真实运行截图",
+    "source": "/projects/opentaiko/index.html",
+    "upstreamReferenceOnly": "https://github.com/0auBSQ/OpenTaiko/releases/tag/0.7.0.26",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "67818eb91d041866c2ba77b96cd46048bcb14a4beafefbffe84d64b107810785",
+    "size": [
+      1200,
+      818
+    ]
+  },
+  "berusky2": {
+    "title": "Berusky II",
+    "url": "/original-cover-assets/berusky2-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "原创独立 B 第三图实机，第二座桥柱待放件",
+    "source": "/projects/berusky2/index.html",
+    "upstreamReferenceOnly": "https://www.anakreon.cz/images/b2screens/scr3.jpg",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "f60083df40ece2b84305c659e884678816aecf075ac1e11bc9b4e46776336560",
+    "size": [
+      1160,
+      850
+    ]
+  },
+  "extreme-tux-racer": {
+    "title": "Extreme Tux Racer",
+    "url": "/original-cover-assets/extreme-tux-racer-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《雪印三坡》实机画面",
+    "source": "/projects/extreme-tux-racer/index.html",
+    "upstreamReferenceOnly": "https://a.fsdn.com/con/app/proj/extremetuxracer/screenshots/ETR4.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "221819b8e8c2e143fe8615c599aec3a358263e2113db505043800ede37a30757",
+    "size": [
+      1250,
+      1296
+    ]
+  },
+  "opendungeons": {
+    "title": "OpenDungeons",
+    "url": "/original-cover-assets/opendungeons-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "原创独立 A 第二章实机，两个班组同时施工",
+    "source": "/projects/opendungeons/index.html",
+    "upstreamReferenceOnly": "https://opendungeons.github.io/media/images/0.7.1_new_rooms1.jpg",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "2f16cdeade69b1cea06b171b00ffb3ae300c467bf86f76214596a3477990ddc0",
+    "size": [
+      1190,
+      860
+    ]
+  },
+  "zeroad": {
+    "title": "0 A.D.",
+    "url": "/original-cover-assets/zeroad-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《谷仓驿谱》实机画面",
+    "source": "/projects/zeroad/index.html",
+    "upstreamReferenceOnly": "https://play0ad.com/new-release-0-a-d-release-28-boiorix/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "0a015a67bdc68caa0cb9237f1073100aa21a34a3b602804561d446510e3e6225",
+    "size": [
+      1260,
+      1178
+    ]
+  },
+  "micropolis": {
+    "title": "Micropolis",
+    "url": "/original-cover-assets/micropolis-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "原创独立 A 第三章实机，旱季旁通替代损失通路",
+    "source": "/projects/micropolis/index.html",
+    "upstreamReferenceOnly": "https://commons.wikimedia.org/wiki/File:Micropolis_-_big_city.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "ac86d3f393f785f7b5d3cb699dc366229b3feade4d95ac355727edfbb8eafcd6",
+    "size": [
+      1190,
+      860
+    ]
+  },
+  "freecol": {
+    "title": "FreeCol",
+    "url": "/original-cover-assets/freecol-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《岛约议厅》实机画面",
+    "source": "/projects/freecol/index.html",
+    "upstreamReferenceOnly": "https://freecol.sourceforge.io/news/freecol-1.2.0-released.html",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "0741e7c2ddaf6f8f8c0b15f600e7b943c8843ee64f6abe2dc4a8003983426881",
+    "size": [
+      1260,
+      1119
+    ]
+  },
+  "gearhead-caramel": {
+    "title": "GearHead Caramel",
+    "url": "/original-cover-assets/gearhead-caramel-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "原创独立 B 第三站实机，两个可选回复和角色状态",
+    "source": "/projects/gearhead-caramel/index.html",
+    "upstreamReferenceOnly": "https://gearhead.itch.io/gearhead-caramel",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "da2f0ce4620b682c5a2222e227a9508569a432cea156e3436072f47cf5a9d8de",
+    "size": [
+      1140,
+      870
+    ]
+  },
+  "pingus": {
+    "title": "Pingus",
+    "url": "/original-cover-assets/pingus-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《纸鸢通廊》实机画面",
+    "source": "/projects/pingus/index.html",
+    "upstreamReferenceOnly": "https://pingus.github.io/screenshots.html",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "04e59d6b310303d1dac720a8ac722a68448af6ab800e646655eb74342f5096a8",
+    "size": [
+      1260,
+      1119
+    ]
+  },
+  "arx-libertatis": {
+    "title": "Arx Fatalis（Arx Libertatis 代码）",
+    "url": "/original-cover-assets/arx-libertatis-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "原创独立 A 第三室第一人称实机，门还关闭，手中有灯",
+    "source": "/projects/arx-libertatis/index.html",
+    "upstreamReferenceOnly": "https://arx-libertatis.org/images/castle-of-arx.jpg",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "40bd2f7b714c0d3aeab44e90b41575fe232bc175a5a3c25aeb1c903fdb969309",
+    "size": [
+      1190,
+      860
+    ]
+  },
+  "numptyphysics": {
+    "title": "Numpty Physics",
+    "url": "/original-cover-assets/numptyphysics-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "《蜡线滚匣》实机画面",
+    "source": "/projects/numptyphysics/index.html",
+    "upstreamReferenceOnly": "https://flathub.org/en/apps/io.thp.numptyphysics",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "ee0205a8b497d009519b348044142293f618f483f2da776a614cc2e4807e28f8",
+    "size": [
+      1260,
+      1150
+    ]
+  },
+  "empty-epsilon": {
+    "title": "EmptyEpsilon",
+    "url": "/original-cover-assets/empty-epsilon-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "原创独立 A 第三场实机，已交接的测绘和校准角色状态",
+    "source": "/projects/empty-epsilon/index.html",
+    "upstreamReferenceOnly": "https://daid.github.io/EmptyEpsilon/screenshots/science.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "fa7f54ee2516ef30c549446d54324625afea728c1789ef8ab6bdfdd29b6ead0b",
+    "size": [
+      1200,
+      860
+    ]
+  },
+  "rili": {
+    "title": "Ri-li",
+    "url": "/original-cover-assets/rili-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版运行第9拍真实截图：首件尾匣接收、蓝色尾匣待出",
+    "source": "/projects/rili/index.html",
+    "upstreamReferenceOnly": "https://ri-li.sourceforge.net/screenshots.html",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "65e7e8c67a44eae96f3729d24276fc8a57d72de8bb1be1629accfdb9ee4c6be8",
+    "size": [
+      1260,
+      1091
+    ]
+  },
+  "shattered-pixel-dungeon": {
+    "title": "Shattered Pixel Dungeon",
+    "url": "/original-cover-assets/shattered-pixel-dungeon-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版实际截图：种子21第三层图鉴开门等待转层",
+    "source": "/projects/shattered-pixel-dungeon/index.html",
+    "upstreamReferenceOnly": "https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/metadata/en-US/images/phoneScreenshots/2.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "5a8fae469feec19fbbdd98e40c0cb91161dd9dc75ddc1cef19eab169c218b70f",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "candybox2": {
+    "title": "Candy Box 2",
+    "url": "/original-cover-assets/candybox2-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版实机第三场第7拍，进阶印册待结",
+    "source": "/projects/candybox2/index.html",
+    "upstreamReferenceOnly": "https://candybox2.github.io/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "3a37bdc4a8ee851ee38616c52f40e96fe53f66b0cd5db8db50d90325a1e01639",
+    "size": [
+      1260,
+      1249
+    ]
+  },
+  "liquidwar6": {
+    "title": "GNU Liquid War 6",
+    "url": "/original-cover-assets/liquidwar6-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版真实进行中画面，两归框箭头仍然待结算",
+    "source": "/projects/liquidwar6/index.html",
+    "upstreamReferenceOnly": "https://www.gnu.org/software/liquidwar6/images/liquidwar6-screenshot-fivepoints-20111607.jpg",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "df683231544307c1d3e903b03b9f9fdf5dfae22386f33e91782a61c0f62c34e9",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "foobillardplus": {
+    "title": "FooBillard++",
+    "url": "/original-cover-assets/foobillardplus-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版第三台碰库第一杆的实际运动画面",
+    "source": "/projects/foobillardplus/index.html",
+    "upstreamReferenceOnly": "https://foobillardplus.sourceforge.net/screenshots.html",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "8e384247f4c64f65a924b7f7d6f0b6e1a888040931a7e50afa68b704cdd0ae93",
+    "size": [
+      1260,
+      1145
+    ]
+  },
+  "nethack": {
+    "title": "NetHack",
+    "url": "/original-cover-assets/nethack-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版真实第三室正在交接截图",
+    "source": "/projects/nethack/index.html",
+    "upstreamReferenceOnly": "https://www.nethack.org/download/5.0.0/nethack-500-Guidebook.pdf#page=4",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "eb144391ba1c68b234a9ae277711b062576973a94391a2917c062df60230a8bf",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "tuxmath": {
+    "title": "Tux, of Math Command",
+    "url": "/original-cover-assets/tuxmath-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版等值分数路线的待揭晓实机画面",
+    "source": "/projects/tuxmath/index.html",
+    "upstreamReferenceOnly": "https://sourceforge.net/projects/tuxmath/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "1910ae99602e9bd96db789fc129a29019162d313cbf5aa600d12060097161222",
+    "size": [
+      1260,
+      1083
+    ]
+  },
+  "flightgear": {
+    "title": "FlightGear Flight Simulator",
+    "url": "/original-cover-assets/flightgear-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版第三站合证实机：切窗时锁仍在但别窗不显示读数",
+    "source": "/projects/flightgear/index.html",
+    "upstreamReferenceOnly": "https://www.flightgear.org/blog/release-2024-1-8/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "c5c6891eb96396b0f36cfbdfdfc6c02333d1a09ae6c56455dd489ba3ba0c8284",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "gnome-nibbles": {
+    "title": "GNOME Nibbles",
+    "url": "/original-cover-assets/gnome-nibbles-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版真实第二板双纸带待走画面",
+    "source": "/projects/gnome-nibbles/index.html",
+    "upstreamReferenceOnly": "https://gitlab.gnome.org/GNOME/gnome-nibbles/-/blob/4.6.2/data/level-1.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "64741b62b94695d8cba902fa997403ef8dcbc57b1fdb309aa6ec9aa577018f0b",
+    "size": [
+      1260,
+      1279
+    ]
+  },
+  "gnome-mahjongg": {
+    "title": "GNOME Mahjongg",
+    "url": "/original-cover-assets/gnome-mahjongg-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版第三关真实操作截图，非 GNOME Mahjongg 原版画面",
+    "source": "/projects/gnome-mahjongg/index.html",
+    "upstreamReferenceOnly": "https://gitlab.gnome.org/GNOME/gnome-mahjongg/-/raw/8eed3befd74218763564e3de4d3d57e66e0105be/data/screenshot.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "b8cd5410bb1b65ad724fc6d91935d532ca74691b7396908e46b133969220eafc",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "cultivation": {
+    "title": "Cultivation",
+    "url": "/original-cover-assets/cultivation-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版实际游戏第三板交签现场截图",
+    "source": "/projects/cultivation/index.html",
+    "upstreamReferenceOnly": "https://cultivation.sourceforge.net/#screenshot",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "7b6bbd8232f88d91cdc3f00fe6dff310c4b314e1a24f73d2305f307a7b7d4392",
+    "size": [
+      1260,
+      1073
+    ]
+  },
+  "kigo": {
+    "title": "Kigo",
+    "url": "/original-cover-assets/kigo-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 B 版第三图实际拿齐两票，尚未确认结算",
+    "source": "/projects/kigo/index.html",
+    "upstreamReferenceOnly": "https://kde.org/images/screenshots/kigo.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "a4c93f9507e1e8d8e1569af30c96969029d64a8d3db3b03680578a2eef93c9aa",
+    "size": [
+      1140,
+      880
+    ]
+  },
+  "pasang-emas": {
+    "title": "Pasang Emas",
+    "url": "/original-cover-assets/pasang-emas-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版桥影格实际操作，联取三纹正待确认",
+    "source": "/projects/pasang-emas/index.html",
+    "upstreamReferenceOnly": "https://pasang-emas.sourceforge.net/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "5c1e575e32b88b62db4108afa8fcb647ba457e9e8ed8949221f456b8c640338c",
+    "size": [
+      1260,
+      1178
+    ]
+  },
+  "zaz": {
+    "title": "Zaz",
+    "url": "/original-cover-assets/zaz-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 B 版第三板真实待交珠场景，箭头和托架展示未提交状态",
+    "source": "/projects/zaz/index.html",
+    "upstreamReferenceOnly": "https://zaz.sourceforge.net/media.html",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "8f1e5ee6f17eb1ecbb78d2e06878ce48a685db73b0f5e365aa5c3f5103bbe7e3",
+    "size": [
+      1140,
+      880
+    ]
+  },
+  "megaglest": {
+    "title": "MegaGlest",
+    "url": "/original-cover-assets/megaglest-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 B 版第三场两班同时开工的实机画面",
+    "source": "/projects/megaglest/index.html",
+    "upstreamReferenceOnly": "https://megaglest.org/media#screenshots",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "3897cba4c6a3f1e5bdf5a9e180773777ef7c5bbf4dfb5fe6fe91518309ae647c",
+    "size": [
+      1160,
+      920
+    ]
+  },
+  "counterfeit-monkey": {
+    "title": "Counterfeit Monkey",
+    "url": "/original-cover-assets/counterfeit-monkey-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版归档室真实第 19 条操作的待装订画面",
+    "source": "/projects/counterfeit-monkey/index.html",
+    "upstreamReferenceOnly": "https://i7-examples.github.io/counterfeit-monkey/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "45951568b0f8e2a57d0752ef89b038b6c31c515de6aa3355ac05b5153de8ed1c",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "sandspiel": {
+    "title": "Sandspiel",
+    "url": "/original-cover-assets/sandspiel-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版从空白起步的第十五拍实拍，不用合成题图",
+    "source": "/projects/sandspiel/index.html",
+    "upstreamReferenceOnly": "https://sandspiel.club/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "5a726e10a6d7a9ecff154067e65fd7046cfcd17f61d44c4c2373f4e9713f009a",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "illarion": {
+    "title": "Illarion",
+    "url": "/original-cover-assets/illarion-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版第三章公开路线真实当角视图与待交记录",
+    "source": "/projects/illarion/index.html",
+    "upstreamReferenceOnly": "https://illarion.org/illarion/us_screenshots.php#group0",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "c71984c1bafe77f1349a6ec7e2bc3c979b27d4b311d2ffbbfc35ec836fa2f1ce",
+    "size": [
+      1280,
+      900
+    ]
+  },
+  "yofrankie": {
+    "title": "Yo Frankie!",
+    "url": "/original-cover-assets/yofrankie-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版第三站实际下坠前，脚下有纸层，非原作截图",
+    "source": "/projects/yofrankie/index.html",
+    "upstreamReferenceOnly": "https://apricot.blender.org/?p=328",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "e6b03c0f88461b9a3eafc136c7517cd021fb6f1b9d3fd0bf983a1be5771bede7",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "emilia-pinball": {
+    "title": "Emilia Pinball",
+    "url": "/original-cover-assets/emilia-pinball-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 B 版第三台真实闸闭待踏画面",
+    "source": "/projects/emilia-pinball/index.html",
+    "upstreamReferenceOnly": "https://github.com/adoptware/pinball/tree/0.3.20230219#demo",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "2b2b742085a39d78d282978187a85c0d8baa63d15af6a3bc064c5ec8fc686730",
+    "size": [
+      1190,
+      950
+    ]
+  },
+  "openclonk": {
+    "title": "OpenClonk",
+    "url": "/original-cover-assets/openclonk-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：协作第一工地，第8拍；完成修理、使用支撑、携带纸件尚未入库",
+    "source": "/projects/openclonk/index.html",
+    "upstreamReferenceOnly": "https://wiki.openclonk.org/w/Screenshots#2014",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "f06ad1424cdc3019f664be2469968bf384581e9cd891aa42e42f634af3603fbe",
+    "size": [
+      974,
+      643
+    ]
+  },
+  "speed-dreams": {
+    "title": "Speed Dreams",
+    "url": "/original-cover-assets/speed-dreams-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：第一赛道，实际驾驶进入维修道并补给途中",
+    "source": "/projects/speed-dreams/index.html",
+    "upstreamReferenceOnly": "https://www.speed-dreams.net/en/blog/development-news-2023-09",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "e478fcae4bd3c5da80571595f100bcb9924b3a82727e14883de68abc40fb2a5c",
+    "size": [
+      818,
+      540
+    ]
+  },
+  "gnubg": {
+    "title": "GNU Backgammon",
+    "url": "/original-cover-assets/gnubg-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：第一局玩家已掷骰、完成一个真实待提交走子；主棋盘与草稿区",
+    "source": "/projects/gnubg/index.html",
+    "upstreamReferenceOnly": "https://www.gnu.org/software/gnubg/manual/allabout.pdf#page=46",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "7ca41b2da86cdcf6cd52e2c46d2f5cd33a2483de7deb22ab4afc6c64e1525579",
+    "size": [
+      928,
+      612
+    ]
+  },
+  "pysolfc-freecell": {
+    "title": "PySolFC · FreeCell",
+    "url": "/original-cover-assets/pysolfc-freecell-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：第一局 6 笔合法移牌已执行，含一次成组超级移动；目标堆、空格和牌列同屏",
+    "source": "/projects/pysolfc-freecell/index.html",
+    "upstreamReferenceOnly": "https://bitbucket.org/shlomif/pysolfc-qualified-seed-improved-screencast",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "b1794695e856124590c5203df659f1b6f04672108e121109da221f65de67828d",
+    "size": [
+      908,
+      599
+    ]
+  },
+  "mindustry": {
+    "title": "Mindustry",
+    "url": "/original-cover-assets/mindustry-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：一号厂区联接网布局运行第8拍，生产机器已有真实产量和运输缓冲",
+    "source": "/projects/mindustry/index.html",
+    "upstreamReferenceOnly": "https://store.steampowered.com/app/1127400/Mindustry/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "72d21fe622ff056a3893e353e12bb25ab74b0b97cc6472ca76a1e6f9e640eea0",
+    "size": [
+      1008,
+      665
+    ]
+  },
+  "marble-marcher": {
+    "title": "Marble Marcher",
+    "url": "/original-cover-assets/marble-marcher-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：第一张折坡地图，转动视角后依北线滚动8拍；实际透视、坡面与球位置",
+    "source": "/projects/marble-marcher/index.html",
+    "upstreamReferenceOnly": "https://www.youtube.com/watch?v=9U0XVdvQwAI",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "7b351156bbca0d202c29adb3edaced323204c79c7fd6f0508530426e00e75a43",
+    "size": [
+      828,
+      546
+    ]
+  },
+  "freedroidrpg": {
+    "title": "FreedroidRPG",
+    "url": "/original-cover-assets/freedroidrpg-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：第二章完成实际雨棚支线委托；场景、背包与支线反馈",
+    "source": "/projects/freedroidrpg/index.html",
+    "upstreamReferenceOnly": "https://freedroid.org/gallery/screenshots/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "ec98bc214ebe90f44be704b2ee3fce2a4501ae4e86b14c41c705fa0a6f3f0d73",
+    "size": [
+      768,
+      507
+    ]
+  },
+  "armagetron": {
+    "title": "Armagetron Advanced",
+    "url": "/original-cover-assets/armagetron-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：第一盘留廊路线第5拍，玩家与电脑都有真实轨迹，仍在对局",
+    "source": "/projects/armagetron/index.html",
+    "upstreamReferenceOnly": "https://armagetronad.org/screenshots.php",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "4d71df503cc6da58dd96ffc536326dc57c1e6b6c013fb4c498884c7624d4870e",
+    "size": [
+      788,
+      520
+    ]
+  },
+  "unknown-horizons": {
+    "title": "Unknown Horizons",
+    "url": "/original-cover-assets/unknown-horizons-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：第一镇邻港转运路线，已签约并发送真实在途交换船",
+    "source": "/projects/unknown-horizons/index.html",
+    "upstreamReferenceOnly": "https://unknown-horizons.org/media/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "fa2ec80cf2f55aeaae268a239fb8ec251b30f0821f6e3f04b37a638a1f3d96d5",
+    "size": [
+      788,
+      520
+    ]
+  },
+  "openhexagon": {
+    "title": "Open Hexagon",
+    "url": "/original-cover-assets/openhexagon-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：环隙航线，顺时针路线第一谱第7拍，玩家位置和几何障碍均为实况",
+    "source": "/projects/openhexagon/index.html",
+    "upstreamReferenceOnly": "https://store.steampowered.com/app/1358090/Open_Hexagon/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "d6d4879cec787d19c80fa1b47234d411358a75612796c56e24f96ebed720e63c",
+    "size": [
+      748,
+      494
+    ]
+  },
+  "opensurge": {
+    "title": "Open Surge",
+    "url": "/original-cover-assets/opensurge-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：原轨路线第一关，真实前行与跳跃后第3拍，角色和坡面在画",
+    "source": "/projects/opensurge/index.html",
+    "upstreamReferenceOnly": "https://opensurge2d.org/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "42629a9977e8aea3887061233ad9c39645c8d51a59303ea57955845174636d19",
+    "size": [
+      798,
+      527
+    ]
+  },
+  "performous": {
+    "title": "Performous",
+    "url": "/original-cover-assets/performous-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：和声训练第一首合成音型，实际选择、按下和放开音高，大段谱线已运行",
+    "source": "/projects/performous/index.html",
+    "upstreamReferenceOnly": "https://performous.org/about",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "4c7678c1e9db527752b7f56b5bab7be5ede3dd08bfc2946e2eb390b4c8bbe125",
+    "size": [
+      818,
+      540
+    ]
+  },
+  "cdda": {
+    "title": "Cataclysm: DDA",
+    "url": "/original-cover-assets/cdda-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 B：独立 B 版第三站避风线路中段，装备、环境状态与已走区域同屏",
+    "source": "/projects/cdda/index.html",
+    "upstreamReferenceOnly": "https://cataclysmdda.org/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "6e35bc97b7c97fd52ce737c70b8b5609d92dd15d64653dbfe3413f748bbeaa8e",
+    "size": [
+      1210,
+      940
+    ]
+  },
+  "rigs-of-rods": {
+    "title": "Rigs of Rods",
+    "url": "/original-cover-assets/rigs-of-rods-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 B：独立 B 版第三站已实际行车，前后两节点偏移和载位显示",
+    "source": "/projects/rigs-of-rods/index.html",
+    "upstreamReferenceOnly": "https://docs.rigsofrods.org/gameplay/beginners-guide/#trailer-loads",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "06de5d4824b186625f7314a0f513ecd07030fc8fe1d9f583ac11ac170a9cadab",
+    "size": [
+      1210,
+      940
+    ]
+  },
+  "slant": {
+    "title": "Slant",
+    "url": "/original-cover-assets/slant-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 B：独立 B 版第三盘临近解出，实际画出的斜线、数字约束与当前反馈",
+    "source": "/projects/slant/index.html",
+    "upstreamReferenceOnly": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/slant.html",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "a49992eb9c8f89dcda30fbba068c6864a49250415747995a97aaa5431695236e",
+    "size": [
+      1210,
+      940
+    ]
+  },
+  "openrct2": {
+    "title": "OpenRCT2",
+    "url": "/original-cover-assets/openrct2-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 B：独立 B 版第二座主题园区实际绕岩铺路，设施开始排队",
+    "source": "/projects/openrct2/index.html",
+    "upstreamReferenceOnly": "https://docs.openrct2.io/en/latest/playing/main_interface/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "60d2965bce3f92387ae3d34ff63022cdb3f202065d6847d73317970e6f746311",
+    "size": [
+      1210,
+      940
+    ]
+  },
+  "doom": {
+    "title": "经典 DOOM",
+    "url": "/original-cover-assets/doom-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 B：雾塔信标：用原公开路线开启电源门后的真实第一人称视点，完全匹配冻结的开门视线和档案状态；无战斗。",
+    "source": "/projects/doom/index.html",
+    "upstreamReferenceOnly": "https://slayersclub.bethesda.net/en-US/news/id-software-35th-anniversary",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "03d681f550900a5c648a7295e622ee0535acdb3a6f684267ddd6b391bd9651e4",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "hedgewars": {
+    "title": "Hedgewars",
+    "url": "/original-cover-assets/hedgewars-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 B：独立 B 版的雪铃巡回赛，软球小车回合中段、铃圈与泡棉障碍同屏",
+    "source": "/projects/hedgewars/index.html",
+    "upstreamReferenceOnly": "https://hedgewars.org/media.html",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "f35b3aff99dda6c828ac46d4dde663c4363fedab84e6328005d4b3716dd76472",
+    "size": [
+      1210,
+      940
+    ]
+  },
+  "openra": {
+    "title": "OpenRA",
+    "url": "/original-cover-assets/openra-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：三旗布阵：真新局后 A 小队向东，推进第3拍，旗标、指挥面板与队伍同时可见。",
+    "source": "/projects/openra/index.html",
+    "upstreamReferenceOnly": "https://www.openra.net/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "0fe65c8b5b15c4f37abccbb9f7e81f6bc2769c8014f61e13ae84301fe27e6ffe",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "tuxemon": {
+    "title": "Tuxemon",
+    "url": "/original-cover-assets/tuxemon-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：雾港：首章按公开动作进入第1回合，实际队伍状态、道具和章节面板；不是原版图。",
+    "source": "/projects/tuxemon/index.html",
+    "upstreamReferenceOnly": "https://www.tuxemon.org/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "9b8d5e4264adddd9d0c6f01b2b3fa48a31c668b092bf78bec63723cf95b00354",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "dcss": {
+    "title": "Dungeon Crawl Stone Soup",
+    "url": "/original-cover-assets/dcss-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：空井：种子 11 首层从起点实按右方向，抵达 [4,3]；墙体、可见格、人物符号和工作栏皆来自真局。",
+    "source": "/projects/dcss/index.html",
+    "upstreamReferenceOnly": "https://crawl.develz.org/wordpress/screenshots",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "2c387a1c1585012d2f7e9656ac957dbf9031c81ef57bc7002663ce743c4416a0",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "endless-sky": {
+    "title": "Endless Sky",
+    "url": "/original-cover-assets/endless-sky-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 A：边星班轮：在真实星图跑完两张运单后、接受第三张运单（剩 6 件）的在途经营画面。",
+    "source": "/projects/endless-sky/index.html",
+    "upstreamReferenceOnly": "https://endless-sky.github.io/screenshots.html",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "57dad898ec9a3afb43e5ad83244582ab1705add90100524532a5d52ccef66a3f",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "shapez": {
+    "title": "形状工厂",
+    "url": "/original-cover-assets/shapez-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立复建版 B：细流工坊：分流布局第22拍在途，实测成品已经进仓，边线也已交回收物，两路仍可看到。",
+    "source": "/projects/shapez/index.html",
+    "upstreamReferenceOnly": "https://store.steampowered.com/app/1318690/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "5f4365676d92a7bd4e33208152a1b7f879bc1ca21ab03cd67808c2fa158d69b1",
+    "size": [
+      1280,
+      975
+    ]
+  },
+  "trimps": {
+    "title": "Trimps（网页版）",
+    "url": "/original-cover-assets/trimps-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 A 版真实暂停状态：工序、回执与待兑现的批次",
+    "source": "/projects/trimps/index.html",
+    "upstreamReferenceOnly": "https://trimps.github.io/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "8f2614bc10d13cfede71a7e29f14f394858ed72fe022ddc6d57162229bd458eb",
+    "size": [
+      1200,
+      875
+    ]
+  },
+  "daggerfall-unity": {
+    "title": "Daggerfall Unity",
+    "url": "/original-cover-assets/daggerfall-unity-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 B 版第二章真实第一人称看向装订走廊的一刻",
+    "source": "/projects/daggerfall-unity/index.html",
+    "upstreamReferenceOnly": "https://www.dfworkshop.net/daggerfall-unity-1-0-release/",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "d35eeba43ceb0116cc3a13bade04f95e2c7172c9a0dd7dfbc80e430c3e9fc0ea",
+    "size": [
+      1150,
+      950
+    ]
+  },
+  "anagramarama": {
+    "title": "Anagramarama",
+    "url": "/original-cover-assets/anagramarama-play.png",
+    "kind": "original-play-screenshot",
+    "caption": "原创复建版实机画面，非原版",
+    "credit": "独立 B 版第二盘实际暂停与排好待审词",
+    "source": "/projects/anagramarama/index.html",
+    "upstreamReferenceOnly": "https://github.com/dulsi/anagramarama/blob/v0.9/html/screenshot1.png",
+    "notes": "与原作素材分开；不为上游画面授予转载许可。",
+    "sha256": "5308ff5ae81b8b1182596c726026340252a7ab448565cecadda9c36ae3d87507",
+    "size": [
+      1170,
+      940
+    ]
   }
 }

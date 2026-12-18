@@ -36,6 +36,6 @@ test('offline catalog, covers and published counts match',()=>{
   }
 })
 test('registry tarball has explicit allowlist',()=>{
-  assert.deepEqual(pkg.files,['index.js', 'client.js', 'icon.svg', 'cordis.patch.yml', 'README.md', 'GFDL-1.2.txt', 'GPL-2.txt', 'GPL-3.txt', 'MIT-2048.txt', 'original-cover-credits.json'])
+  assert.deepEqual(pkg.files,['index.js', 'client.js', 'icon.svg', 'cordis.patch.yml', 'README.md', 'GFDL-1.2.txt', 'GPL-2.txt', 'GPL-3.txt', 'MIT-2048.txt', 'original-cover-credits.json', 'context.js', 'board-contract.js'])
   assert.equal(pkg.publishConfig.access,'public')
 })

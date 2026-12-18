@@ -1,11 +1,11 @@
 {
   "name": "dsh-application-blueprint-library",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
-  "description": "自动同步网站正式图纸目录的 DSH 插件",
+  "description": "同步正式图纸，并把固定游戏资料交给 DSH 看板与模型",
   "meta": {
     "title": "应用开发图纸库",
-    "description": "自动同步分类、原版封面、图纸与源码入口，不改动看板。"
+    "description": "自动同步、按图纸版本导入新看板、按任务读取玩法与验收资料。"
   },
   "icon": "./icon.svg",
   "files": [
@@ -18,7 +18,9 @@
     "GPL-2.txt",
     "GPL-3.txt",
     "MIT-2048.txt",
-    "original-cover-credits.json"
+    "original-cover-credits.json",
+    "context.js",
+    "board-contract.js"
   ],
   "exports": {
     ".": "./index.js",
@@ -39,7 +41,7 @@
   },
   "scripts": {
     "build": "python3 build.py",
-    "test": "node --test smoke.test.mjs"
+    "test": "node --test smoke.test.mjs context.test.mjs"
   },
   "repository": {
     "type": "git",

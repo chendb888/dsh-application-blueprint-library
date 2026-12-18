@@ -1,2 +1,3 @@
-// The plugin is read-only in DSH: the host registers no routes or tools.
-export function apply() {}
+import { createLibraryTools } from './context.js'
+export const inject = ['tools']
+export function apply(ctx) { for (const tool of createLibraryTools()) ctx.tools.register(tool) }

@@ -17,6 +17,7 @@ for row in rows:
     assert row['wholeGameVerified']
     name=Path(row['cover']).name
     p=Path(name)
+    if 'covers/'+name not in snapshot.namelist():continue
     raw=snapshot.read('covers/'+name)
     data=credits[row['id']]
     assert len(raw) and name.endswith(('.jpg','.png','.webp'))

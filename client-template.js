@@ -131,6 +131,7 @@ window.__ModuleLoader__.load({
     const norm=x=>String(x??'').normalize('NFKC').toLowerCase().trim()
     function Library(){
       const [state,setState]=useState(seed), [pending,setPending]=useState(false),[err,setErr]=useState(false)
+      const [handoff,setHandoff]=useState(null), [handoffBusy,setHandoffBusy]=useState(false)
       const [filter,setFilter]=useState(''),[query,setQuery]=useState(''),[selected,setSelected]=useState('')
       const busy=useRef(null), scroll=useRef(null)
       async function sync(){
@@ -168,7 +169,7 @@ window.__ModuleLoader__.load({
       const live=state.mode==='online'
       const hasKey=groups.some(g=>g.key===filter)
       const active=hasKey?filter:''
-      const choose=id=>{setSelected(id);if(scroll.current)scroll.current.scrollTop=0}
+      const choose=id=>{setHandoff(null);setSelected(id);if(scroll.current)scroll.current.scrollTop=0}
       const row=groups.flatMap(g=>g.items).find(x=>x.id===selected)
       const needle=norm(query)
       const filtered=groups.filter(g=>!active||g.key===active).map(g=>({...g,matches:g.items.filter(x=>norm([x.name,x.id,x.label,x.search,...x.lines].join(' ')).includes(needle))}))
@@ -177,6 +178,24 @@ window.__ModuleLoader__.load({
       const status=pending?'正在检查网站更新…':err?
         (state.checked?'网站暂不可达 · 已保留上次同步目录 '+date:'网站暂不可达 · 显示安装包内的离线快照'):
         live?'已同步网站公开镜像 · '+date:state.checked?'上次同步目录 · '+date:'安装包内的离线快照'
+      async function prepareHandoff(game) {
+        if(handoffBusy)return
+        setHandoffBusy(true);setHandoff(null)
+        try {
+          const result=await fetch(MIRROR+'/catalogue-v1.json',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(9000)})
+          const data=JSON.parse(await limitedText(result,1024*1024))
+          const rows=Array.isArray(data.entries)?data.entries.filter(x=>x.id===game):[]
+          if(data.schemaVersion!==1||rows.length!==1||!(/^[a-f0-9]{64}$/).test(rows[0].masterSha256))throw Error('invalid selected blueprint')
+          const sha=rows[0].masterSha256
+          const instruction='我确认要把已选的游戏图纸导入我当前打开的空白项目。请先用 blueprint_library_prepare 核对 game='+game+'、sha256='+sha+'，再用 blueprint_library_import 导入同一个编号和散列。有已有任务、草稿或不匹配就停止，不得覆盖，不得用模型重编一张任务图纸。导入后告诉我任务数量，并等我在任务看板人工确认。后续按卡片 ID 调用 blueprint_library_context，先读必要的玩法、规则、数据与验收。'
+          setHandoff({game,instruction,copied:false})
+        }catch{setHandoff({game,error:'无法核对当前图纸版本，未生成导入指令。联网后再试；不使用旧缓存代替。'})}
+        finally{setHandoffBusy(false)}
+      }
+      async function copyHandoff() {
+        if(!handoff?.instruction)return
+        try{await navigator.clipboard.writeText(handoff.instruction);setHandoff({...handoff,copied:true})}catch{}
+      }
       function card(x) {
         return h('article',{key:x.id,className:'card'},
           h(CardCover,{row:x,online:live}),
@@ -196,7 +215,17 @@ window.__ModuleLoader__.load({
               action(mirror(row.ref+'#source-crosswalk'),'原版源码对照'),
               action(mirror('/rebuilds.html'),'复建验收证据'),
               action(SITE+row.ref,'原站详情')),
-            h('p',{className:'muted'},'总图纸包内含 blueprint.json。请在新项目按需导入任务，插件不会覆盖现有看板。')):
+            h('section',{className:'panel'},
+              h('h2',null,'导入到新任务看板'),
+              h('p',null,'在 DSH 打开新的空白项目。在此核对图纸版本，再把导入指令粘贴到该项目的 DSH 对话并由你发送。任务、依赖、验收和玩法资料一起导入，不改已有看板。'),
+              btn(handoffBusy?'正在核对图纸版本…':'准备导入任务和上下文',()=>prepareHandoff(row.id),{disabled:handoffBusy}),
+              handoff?.game===row.id&&handoff.error?h('p',{role:'alert'},handoff.error):null,
+              handoff?.game===row.id&&handoff.instruction?h('div',null,
+                h('p',{role:'status'},handoff.copied?'指令已复制，请粘贴到目标 DSH 对话并发送。':'已核对所选游戏与图纸版本。'),
+                btn('复制导入指令',copyHandoff),
+                h('textarea',{readOnly:true,rows:5,'aria-label':'经核对的导入指令',style:{width:'100%',marginTop:8},value:handoff.instruction})):null,
+              h('p',{className:'muted'},'导入后的任务默认待人工确认。任务读取范围与模型需要读的图纸资料分开；网页更新不会静默改变已导入的版本。')
+            )):
           h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块'),h('h1',null,'应用开发图纸库'),
             h('p',{className:'muted'},'一个游戏，一张完整图纸。网站发布后自动刷新目录，不用再导入 JSON。'),
             h('div',{className:'stats'},
