@@ -9,8 +9,8 @@ window.__ModuleLoader__.load({
     const FEED=MIRROR+'/index.html'
     const BASE=MIRROR+'/catalogue-v1.json'
     const DISPLAY=MIRROR+'/catalogue-v1-display.json'
-    const LEGACY_CACHE='dsh.application-blueprint-library.master.v2'
-    const CACHE='dsh.application-blueprint-library.master.v4'
+    const QUALITY=MIRROR+'/catalogue-v1-quality.json'
+    const CACHE='dsh.application-blueprint-library.master.v5'
     const PERIOD=300000, LIMIT=8*1024*1024, JSON_LIMIT=1024*1024, LIGHT_DEADLINE=2200
     const idOK=x=>/^[a-z0-9][a-z0-9-]{0,79}$/.test(x||'')
     const limitText=(s,n)=>String(s??'').trim().replace(/\s+/g,' ').slice(0,n)
@@ -115,15 +115,73 @@ window.__ModuleLoader__.load({
       if(seen.size!==rows.size)throw Error('partial display')
       return {groups,total:rows.size,revision:base.revision}
     }
+    const dimensionSpec=[
+      ['visuals','画面',20],['gameplay','玩法',30],['engine','引擎',20],
+      ['story','剧情',10],['competition','竞技',10],['rarity','稀缺',10]
+    ]
+    const exactKeys=(x,keys)=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&
+      Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k))
+    // Input is decimal text. Scale to thousandths and compare integers before displaying.
+    function scoreMilli(value) {
+      if(typeof value!=='string'||value!==value.trim()||! /^[1-5](?:\.[0-9]{1,3})?$/.test(value))throw Error('invalid quality score')
+      const [whole,frac='']=value.split('.')
+      const result=Number(whole)*1000+Number(frac.padEnd(3,'0'))
+      if(result<1000||result>5000)throw Error('out of range quality score')
+      return result
+    }
+    function parseQuality(raw,reference) {
+      if(typeof raw!=='string'||raw.length>JSON_LIMIT)throw Error('invalid quality size')
+      const data=JSON.parse(raw)
+      // JSON.parse otherwise silently keeps the last duplicate property.
+      const scopes=[]
+      for(const match of raw.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?|[{}]/gs)){
+        if(match[0]==='{')scopes.push(new Set())
+        else if(match[0]==='}')scopes.pop()
+        else if(match[1]){
+          const key=JSON.parse(match[0].slice(0,-match[1].length))
+          const scope=scopes.at(-1)
+          if(!scope||scope.has(key))throw Error('duplicate quality field')
+          scope.add(key)
+        }
+      }
+      if(!exactKeys(data,['schemaVersion','revision','entries'])||data.schemaVersion!==1||
+        !hashOK(data.revision)||data.revision!==reference.base.revision||
+        !data.entries||typeof data.entries!=='object'||Array.isArray(data.entries)||
+        Object.keys(data.entries).length!==reference.rows.size)throw Error('quality revision or size mismatch')
+      const quality=new Map(),dimensionKeys=dimensionSpec.map(([key])=>key)
+      for(const [id,entry] of Object.entries(data.entries)){
+        if(!reference.rows.has(id)||!exactKeys(entry,['total','dimensions'])||
+          !exactKeys(entry.dimensions,dimensionKeys))throw Error('quality IDs or dimensions mismatch')
+        const total=scoreMilli(entry.total)
+        const weighted=dimensionSpec.reduce((sum,[key,,weight])=>sum+scoreMilli(entry.dimensions[key])*weight,0)
+        if(total<=4000||weighted!==total*100)throw Error('quality total does not meet strict gate')
+        quality.set(id,entry)
+      }
+      return quality
+    }
+    function optionalQuality(raw,reference) {
+      try {return parseQuality(raw,reference)} catch {return null}
+    }
     function seed() {
       const stock=parseHome(PACK.home)
       for(const cache of [CACHE]){
         try {
           const entry=JSON.parse(localStorage.getItem(cache))
           if(!entry||!Number.isFinite(entry.checked)||entry.checked<=0)continue
-          if(cache===CACHE&&entry.format==='display-v1')
-            return {...parseDisplay(entry.raw),mode:'cache',checked:entry.checked}
-          if(cache===LEGACY_CACHE||entry.format==='html')
+          if(cache===CACHE&&entry.format==='display-v1') {
+            const catalog=parseDisplay(entry.raw)
+            let quality=null
+            // Older caches have only the display response. Never infer a score from those.
+            if(typeof entry.baseRaw==='string'){
+              try {
+                const reference=parseBase(entry.baseRaw)
+                parseDisplay(entry.raw,reference)
+                quality=optionalQuality(entry.qualityRaw,reference)
+              } catch {}
+            }
+            return {...catalog,quality,mode:'cache',checked:entry.checked}
+          }
+          if(entry.format==='html')
             return {...parseHome(entry.encoded),mode:'cache',checked:entry.checked}
         }catch{}
       }
@@ -164,8 +222,13 @@ window.__ModuleLoader__.load({
             throw Error('unexpected JSON response')
           return limitedText(r,JSON_LIMIT)
         })
+        const pendingQuality=read(QUALITY).catch(()=>null)
         const [baseRaw,raw]=await Promise.all([read(BASE),read(DISPLAY)])
-        return {catalog:parseDisplay(raw,parseBase(baseRaw)),entry:{format:'display-v1',raw}}
+        const reference=parseBase(baseRaw)
+        const catalog=parseDisplay(raw,reference)
+        const qualityRaw=await pendingQuality
+        const quality=optionalQuality(qualityRaw,reference)
+        return {catalog:{...catalog,quality},entry:{format:'display-v1',raw,...(quality?{baseRaw,qualityRaw}:{})}}
       }finally{
         clearTimeout(deadline)
         signal.removeEventListener('abort',abort)
@@ -198,6 +261,10 @@ window.__ModuleLoader__.load({
     .bl-sync .placeholder{aspect-ratio:16/10;display:grid;place-items:center;border:1px dashed #57757e;border-radius:.4rem;padding:.5rem;text-align:center}
     .bl-sync a{color:#b0ebd3}
     .bl-sync .credit{font-size:.88rem}
+    .bl-sync .quality{margin:.62rem 0 .8rem;padding:.52rem .64rem;border:1px solid #57757e;border-radius:.5rem}
+    .bl-sync .quality dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.12rem .7rem;margin:.22rem 0}
+    .bl-sync .quality dl div{display:flex;justify-content:space-between;gap:.2rem;font-size:.86rem}
+    .bl-sync .quality dd{margin:0;font-variant-numeric:tabular-nums}
     .bl-sync input[type=search]{width:100%;min-width:0}
     .bl-sync section{margin-block:1.15rem}
     @media(max-width:830px){.bl-sync .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -219,6 +286,14 @@ window.__ModuleLoader__.load({
         link(live||src,[h('img',{key:'img',src,alt:row.alt||row.name,loading:'lazy',referrerPolicy:'no-referrer',
           onError:()=>{if(src===live)setFailed(live)}}),h('span',{key:'zoom','aria-hidden':true},'放大')],{className:'shot-link','aria-label':'放大实玩画面：'+row.name}),
         h('figcaption',null,original?'原版实玩':'按图纸复建 · 实玩'))
+    }
+    function GameQuality({score,cached}){
+      if(!score)return null
+      return h('div',{className:'quality','aria-label':'原作质量评分'},
+        h('strong',null,'原作评分 '+score.total+' / 5'),
+        cached&&h('p',{className:'muted'},'上次核对的版本 · 非实时'),
+        h('dl',null,...dimensionSpec.map(([key,label])=>h('div',{key},
+          h('dt',null,label),h('dd',null,score.dimensions[key])))))
     }
     const norm=x=>String(x??'').normalize('NFKC').toLowerCase().trim()
     function Library(){
@@ -297,14 +372,14 @@ window.__ModuleLoader__.load({
         return h('article',{key:x.id,className:'card'},
           h(CardCover,{row:x,online:live}),
           x.credit&&h('p',{className:'credit'},link(mirror('/cover-sources.html#'+x.id),x.credit)),
-          h('h3',null,x.name),...x.lines.map((s,i)=>h('p',{key:i,className:'muted'},s)),
+          h('h3',null,x.name),h(GameQuality,{score:state.quality?.get(x.id),cached:state.mode==='cache'||err}),...x.lines.map((s,i)=>h('p',{key:i,className:'muted'},s)),
           btn('查看图纸',()=>choose(x.id),{'aria-label':'查看图纸：'+x.name}))
       }
       return h('div',{className:'bl-sync',ref:scroll},h('style',null,css),
         h('div',{className:'shell'},
           row?h('div',null,
             btn('返回分类',()=>choose('')),h('h1',null,row.name),h('p',{className:'muted'},row.label+' · 已验证的整作图纸'),
-            h('section',{className:'panel'},h(CardCover,{row,online:live}),...row.lines.map((s,i)=>h('p',{key:i},s)),
+            h('section',{className:'panel'},h(CardCover,{row,online:live}),h(GameQuality,{score:state.quality?.get(row.id),cached:state.mode==='cache'||err}),...row.lines.map((s,i)=>h('p',{key:i},s)),
               row.credit&&h('p',null,link(mirror('/cover-sources.html#'+row.id),row.credit))),
             h('div',{className:'row'},
               action(mirror(row.ref),'查看完整工程图纸'),
@@ -323,7 +398,7 @@ window.__ModuleLoader__.load({
                 h('textarea',{readOnly:true,rows:5,'aria-label':'经核对的导入指令',style:{width:'100%',marginTop:8},value:handoff.instruction})):null,
               h('p',{className:'muted'},'导入后的任务默认待人工确认。任务读取范围与模型需要读的图纸资料分开；网页更新不会静默改变已导入的版本。')
             )):
-          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块 · 插件 0.3.3'),h('h1',null,'应用开发图纸库'),
+          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块 · 插件 0.3.4'),h('h1',null,'应用开发图纸库'),
             h('p',{className:'muted'},'一个游戏，一张完整图纸。网站发布后自动刷新目录，不用再导入 JSON。'),
             h('div',{className:'stats'},
               h('div',{className:'stat'},'已正式收录游戏',h('strong',null,state.total+' 款')),
@@ -333,6 +408,7 @@ window.__ModuleLoader__.load({
               action(mirror('/index.html#master-library'),'打开网站分类'),
               action(SITE+'/#master-library','打开原站')),
             h('p',{role:'status','aria-live':'polite',className:'muted'},status),
+            !state.quality&&h('p',{className:'muted'},'此目录版本的评分未核对，暂不展示。'),
             h('nav',{className:'row','aria-label':'按游戏类型筛选'},
               btn('全部游戏 '+state.total+' 款',()=>setFilter(''),{'aria-pressed':!active}),
               ...groups.map(g=>btn(g.label+' '+g.items.length+' 款',()=>setFilter(g.key),{key:g.key,'aria-pressed':active===g.key}))),

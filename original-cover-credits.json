@@ -1,10 +1,4 @@
 {
-  "openhv": {
-    "credit": "《两廊听筒》原创离线游戏实际游玩截图，非 OpenHV 原作素材。",
-    "sha256": "54767b2551d4caa2bff79696755535aa6674d6f63c8b00f09d10e529acf079b8",
-    "file": "openhv-play.png",
-    "origin": "独立复建实玩"
-  },
   "triplea": {
     "credit": "《纸湾轮值》原创离线游戏实际游玩截图，非 TripleA 原作素材。",
     "sha256": "73f19b4727e7ba3c35a8a89cb5c1693f0284e13e1ffb470eed6e61c6d87b2a2e",
