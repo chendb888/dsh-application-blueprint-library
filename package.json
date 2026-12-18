@@ -1,6 +1,6 @@
 {
   "name": "dsh-application-blueprint-library",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "type": "module",
   "description": "同步正式图纸，并把固定游戏资料交给 DSH 看板与模型",
   "meta": {

@@ -10,7 +10,7 @@ window.__ModuleLoader__.load({
     const BASE=MIRROR+'/catalogue-v1.json'
     const DISPLAY=MIRROR+'/catalogue-v1-display.json'
     const LEGACY_CACHE='dsh.application-blueprint-library.master.v2'
-    const CACHE='dsh.application-blueprint-library.master.v3'
+    const CACHE='dsh.application-blueprint-library.master.v4'
     const PERIOD=300000, LIMIT=8*1024*1024, JSON_LIMIT=1024*1024, LIGHT_DEADLINE=2200
     const idOK=x=>/^[a-z0-9][a-z0-9-]{0,79}$/.test(x||'')
     const limitText=(s,n)=>String(s??'').trim().replace(/\s+/g,' ').slice(0,n)
@@ -117,7 +117,7 @@ window.__ModuleLoader__.load({
     }
     function seed() {
       const stock=parseHome(PACK.home)
-      for(const cache of [CACHE,LEGACY_CACHE]){
+      for(const cache of [CACHE]){
         try {
           const entry=JSON.parse(localStorage.getItem(cache))
           if(!entry||!Number.isFinite(entry.checked)||entry.checked<=0)continue
@@ -189,8 +189,13 @@ window.__ModuleLoader__.load({
     .bl-sync .stat,.bl-sync .card,.bl-sync .panel{background:var(--dsw-alias-bg-layer-1,#1b323b);border:1px solid #4c6e78;border-radius:.68rem;padding:.9rem;min-width:0}
     .bl-sync .stat strong{display:block;color:#a2eed1;font-size:clamp(24px,4vw,38px)}
     .bl-sync .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.7rem 0 1.3rem}
-    .bl-sync img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;border-radius:.4rem;background:#102028;color:#e4eff0}
-    .bl-sync .placeholder{aspect-ratio:4/3;display:grid;place-items:center;border:1px dashed #57757e;border-radius:.4rem}
+    .bl-sync .shot{margin:0 0 .65rem;background:#0e1920;border:1px solid #536e73;border-radius:.55rem;overflow:hidden}
+    .bl-sync .shot-link{display:block;width:100%;position:relative;cursor:zoom-in}
+    .bl-sync .shot-link span{position:absolute;top:.48rem;right:.48rem;background:#101b23e8;color:#fff;border:1px solid #7d9398;border-radius:.4rem;padding:.2rem .45rem;font-size:.79rem}
+    .bl-sync .shot img{width:100%;aspect-ratio:16/10;object-fit:contain;display:block;background:#0e1920;color:#e4eff0}
+    .bl-sync .shot figcaption{font-size:.78rem;padding:.28rem .55rem;background:#19323b;color:#d3ebe5}
+    .bl-sync .shot[data-original=true] figcaption{color:#ffe5ab}
+    .bl-sync .placeholder{aspect-ratio:16/10;display:grid;place-items:center;border:1px dashed #57757e;border-radius:.4rem;padding:.5rem;text-align:center}
     .bl-sync a{color:#b0ebd3}
     .bl-sync .credit{font-size:.88rem}
     .bl-sync input[type=search]{width:100%;min-width:0}
@@ -208,9 +213,12 @@ window.__ModuleLoader__.load({
       const offline=saved?.name===row.cover?saved.data:null
       const live=coverName(row)
       const src=online&&live&&failed!==live?live:offline||(!online&&failed!==live?live:null)
-      if(!src)return h('div',{className:'placeholder'},'原版封面暂不可用')
-      return h('img',{src,alt:row.alt||row.name,loading:'lazy',referrerPolicy:'no-referrer',
-        onError:()=>{if(src===live)setFailed(live)}})
+      if(!src)return h('div',{className:'placeholder'},live?link(live,'画面未加载 · 打开实玩原图'):'实玩画面暂无')
+      const original=row.credit?.startsWith('原版实玩｜')||['openttd','supertuxkart','wesnoth'].includes(row.id)&&!row.credit?.startsWith('按图纸复建')
+      return h('figure',{className:'shot','data-original':String(original)},
+        link(live||src,[h('img',{key:'img',src,alt:row.alt||row.name,loading:'lazy',referrerPolicy:'no-referrer',
+          onError:()=>{if(src===live)setFailed(live)}}),h('span',{key:'zoom','aria-hidden':true},'放大')],{className:'shot-link','aria-label':'放大实玩画面：'+row.name}),
+        h('figcaption',null,original?'原版实玩':'按图纸复建 · 实玩'))
     }
     const norm=x=>String(x??'').normalize('NFKC').toLowerCase().trim()
     function Library(){
@@ -315,7 +323,7 @@ window.__ModuleLoader__.load({
                 h('textarea',{readOnly:true,rows:5,'aria-label':'经核对的导入指令',style:{width:'100%',marginTop:8},value:handoff.instruction})):null,
               h('p',{className:'muted'},'导入后的任务默认待人工确认。任务读取范围与模型需要读的图纸资料分开；网页更新不会静默改变已导入的版本。')
             )):
-          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块 · 插件 0.3.2'),h('h1',null,'应用开发图纸库'),
+          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块 · 插件 0.3.3'),h('h1',null,'应用开发图纸库'),
             h('p',{className:'muted'},'一个游戏，一张完整图纸。网站发布后自动刷新目录，不用再导入 JSON。'),
             h('div',{className:'stats'},
               h('div',{className:'stat'},'已正式收录游戏',h('strong',null,state.total+' 款')),
