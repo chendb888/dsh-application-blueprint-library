@@ -7,8 +7,11 @@ window.__ModuleLoader__.load({
     const MIRROR='https://binbin888-ai-app-blueprint-library.static.hf.space'
     const SITE='https://architecture-pattern-library.chendb8888.chatgpt.site'
     const FEED=MIRROR+'/index.html'
-    const CACHE='dsh.application-blueprint-library.master.v2'
-    const PERIOD=300000, LIMIT=8*1024*1024
+    const BASE=MIRROR+'/catalogue-v1.json'
+    const DISPLAY=MIRROR+'/catalogue-v1-display.json'
+    const LEGACY_CACHE='dsh.application-blueprint-library.master.v2'
+    const CACHE='dsh.application-blueprint-library.master.v3'
+    const PERIOD=300000, LIMIT=8*1024*1024, JSON_LIMIT=1024*1024, LIGHT_DEADLINE=2200
     const idOK=x=>/^[a-z0-9][a-z0-9-]{0,79}$/.test(x||'')
     const limitText=(s,n)=>String(s??'').trim().replace(/\s+/g,' ').slice(0,n)
     const mirror=path=>FEED+'#'+encodeURIComponent(path)
@@ -59,12 +62,71 @@ window.__ModuleLoader__.load({
       if(seen.size!==counted)throw Error('mismatched count')
       return {groups,total:counted}
     }
+    const hashOK=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x)
+    const coverOK=x=>typeof x==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,120}\.(?:png|jpe?g|webp)$/i.test(x)
+    const strOK=(x,n,required=false)=>typeof x==='string'&&x.length<=n&&(!required||x.trim().length>0)
+    function parseBase(raw, allowDisplay=false) {
+      if(typeof raw!=='string'||raw.length>JSON_LIMIT)throw Error('invalid catalogue size')
+      const base=JSON.parse(raw)
+      const expected=allowDisplay?'entries,presentation,revision,schemaVersion':'entries,revision,schemaVersion'
+      if(!base||Object.keys(base).sort().join(',')!==expected||base.schemaVersion!==1||
+        !hashOK(base.revision)||!Array.isArray(base.entries)||!base.entries.length||base.entries.length>500)
+        throw Error('invalid base catalogue')
+      const rows=new Map()
+      for(const e of base.entries){
+        if(!e||Object.keys(e).sort().join(',')!=='id,masterSha256,summary,title'||
+          typeof e.id!=='string'||!idOK(e.id)||rows.has(e.id)||!hashOK(e.masterSha256)||
+          !strOK(e.title,80,true)||!strOK(e.summary,180,true))throw Error('invalid catalogue entry')
+        rows.set(e.id,e)
+      }
+      return {base,rows}
+    }
+    function parseDisplay(raw,reference=null){
+      const {base,rows}=parseBase(raw,true)
+      if(reference){
+        if(base.revision!==reference.base.revision||rows.size!==reference.rows.size)throw Error('display revision mismatch')
+        for(const [id,e] of rows){
+          const stable=reference.rows.get(id)
+          if(!stable||stable.masterSha256!==e.masterSha256||stable.title!==e.title||stable.summary!==e.summary)
+            throw Error('display edition mismatch')
+        }
+      }
+      const d=base.presentation
+      if(!d||d.version!==1||!Array.isArray(d.groups)||!d.groups.length||d.groups.length>80)throw Error('invalid display')
+      const seen=new Set(),genres=new Set()
+      const groups=d.groups.map(g=>{
+        if(!g||typeof g.key!=='string'||!idOK(g.key)||genres.has(g.key)||
+          !strOK(g.label,50,true)||!Array.isArray(g.items)||!g.items.length||g.items.length>rows.size)
+          throw Error('invalid display category')
+        genres.add(g.key)
+        const {key,label}=g
+        const items=g.items.map(e=>{
+          if(!e||typeof e.id!=='string'||!rows.has(e.id)||seen.has(e.id)||
+            !strOK(e.name,150,true)||!(e.cover===null||coverOK(e.cover))||
+            !strOK(e.alt,180)||!strOK(e.credit,100)||!strOK(e.search,1800)||
+            !Array.isArray(e.lines)||e.lines.length>4||e.lines.some(s=>!strOK(s,650,true)))
+            throw Error('invalid display item')
+          const {id,name,cover,alt,credit,lines,search}=e
+          seen.add(id)
+          return {id,name,key,label,ref:'/projects/'+id+'/index.html',archive:'/projects/'+id+'/'+id+'-master.zip',cover,alt,credit,lines,search}
+        })
+        return {key,label,items}
+      })
+      if(seen.size!==rows.size)throw Error('partial display')
+      return {groups,total:rows.size,revision:base.revision}
+    }
     function seed() {
       const stock=parseHome(PACK.home)
-      try {
-        const entry=JSON.parse(localStorage.getItem(CACHE))
-        if(entry&&Number.isFinite(entry.checked))return {...parseHome(entry.encoded),mode:'cache',checked:entry.checked,encoded:entry.encoded}
-      } catch{}
+      for(const cache of [CACHE,LEGACY_CACHE]){
+        try {
+          const entry=JSON.parse(localStorage.getItem(cache))
+          if(!entry||!Number.isFinite(entry.checked)||entry.checked<=0)continue
+          if(cache===CACHE&&entry.format==='display-v1')
+            return {...parseDisplay(entry.raw),mode:'cache',checked:entry.checked}
+          if(cache===LEGACY_CACHE||entry.format==='html')
+            return {...parseHome(entry.encoded),mode:'cache',checked:entry.checked}
+        }catch{}
+      }
       return {...stock,mode:'stock',checked:0,encoded:PACK.home}
     }
     async function limitedText(response,limit) {
@@ -73,7 +135,7 @@ window.__ModuleLoader__.load({
       if(declared>limit)throw Error('large response')
       if(!response.body){
         const body=await response.text()
-        if(body.length>limit)throw Error('large response')
+        if(body.length>limit||new TextEncoder().encode(body).byteLength>limit)throw Error('large response')
         return body
       }
       const reader=response.body.getReader(), decoder=new TextDecoder('utf-8',{fatal:true})
@@ -87,6 +149,28 @@ window.__ModuleLoader__.load({
           result+=decoder.decode(value,{stream:true})
         }
       } finally { await reader.cancel().catch(()=>{}); reader.releaseLock() }
+    }
+    const fetchOptions=(signal,cache)=>({credentials:'omit',cache,signal,referrerPolicy:'no-referrer',redirect:'error'})
+    async function compact(signal) {
+      const child=new AbortController()
+      const abort=()=>child.abort()
+      if(signal.aborted)abort()
+      signal.addEventListener('abort',abort,{once:true})
+      const deadline=setTimeout(abort,LIGHT_DEADLINE)
+      try {
+        const opts=fetchOptions(child.signal,'no-cache')
+        const read=url=>fetch(url,opts).then(r=>{
+          if(r.url!==url||!/^application\/json(?:\s*;|$)/i.test(r.headers.get('Content-Type')||''))
+            throw Error('unexpected JSON response')
+          return limitedText(r,JSON_LIMIT)
+        })
+        const [baseRaw,raw]=await Promise.all([read(BASE),read(DISPLAY)])
+        return {catalog:parseDisplay(raw,parseBase(baseRaw)),entry:{format:'display-v1',raw}}
+      }finally{
+        clearTimeout(deadline)
+        signal.removeEventListener('abort',abort)
+        child.abort()
+      }
     }
     const css=`
     .bl-sync{flex:1;height:100%;min-height:0;overflow:auto;background:var(--dsw-alias-bg-base,#10222a);color:var(--dsw-alias-label-primary,#edf8fa);font:16px/1.53 system-ui,sans-serif}
@@ -140,12 +224,17 @@ window.__ModuleLoader__.load({
         busy.current=controller;setPending(true)
         const timeout=setTimeout(()=>controller.abort(),9000)
         try {
-          const reply=await fetch(FEED+'?dshSync='+Date.now(),{credentials:'omit',cache:'no-store',signal:controller.signal,referrerPolicy:'no-referrer',redirect:'error'})
-          const encoded=inlineHome(await limitedText(reply,LIMIT)), catalog=parseHome(encoded)
+          let loaded
+          try {loaded=await compact(controller.signal)} catch {
+            if(controller.signal.aborted)return
+            const reply=await fetch(FEED+'?dshSync='+Date.now(),fetchOptions(controller.signal,'no-store'))
+            const encoded=inlineHome(await limitedText(reply,LIMIT))
+            loaded={catalog:parseHome(encoded),entry:{format:'html',encoded}}
+          }
           if(controller.signal.aborted)return
           const checked=Date.now()
-          try{localStorage.setItem(CACHE,JSON.stringify({encoded,checked}))}catch{}
-          setState({...catalog,mode:'online',checked,encoded})
+          try{localStorage.setItem(CACHE,JSON.stringify({...loaded.entry,checked}))}catch{}
+          setState({...loaded.catalog,mode:'online',checked})
           setErr(false)
         }catch{if(busy.current===controller)setErr(true)}
         finally{clearTimeout(timeout);if(busy.current===controller){busy.current=null;setPending(false)}}
