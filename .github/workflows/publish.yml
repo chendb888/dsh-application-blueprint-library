@@ -6,6 +6,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing GitHub release tag to publish to npm
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -14,16 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.release.tag_name || inputs.release_tag || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: "24"
+          node-version: '24'
           package-manager-cache: false
       - run: npm run build
       - run: git diff --exit-code -- client.js
       - run: npm test
   publish:
-    if: ${{ github.event_name == 'release' && !github.event.release.prerelease && vars.NPM_TRUSTED_PUBLISHING == 'enabled' }}
+    if: ${{ vars.NPM_TRUSTED_PUBLISHING == 'enabled' && ((github.event_name == 'release' && !github.event.release.prerelease) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) }}
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -32,16 +38,24 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ github.event.release.tag_name || inputs.release_tag }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: "24"
+          node-version: '24'
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      - name: Verify release tag
+      - name: Verify stable release tag
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: test "$RELEASE_TAG" = "v$(node -p 'require("./package.json").version')"
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$RELEASE_TAG" = "v$(node -p 'require("./package.json").version')"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
       - run: mkdir -p dist && npm pack --ignore-scripts --pack-destination dist
-      - run: npm publish dist/*.tgz --access public --ignore-scripts
+      - name: Publish checked local package
+        run: |
+          shopt -s nullglob
+          packages=(./dist/*.tgz)
+          test "${#packages[@]}" -eq 1
+          npm publish "${packages[0]}" --access public --ignore-scripts
