@@ -4,7 +4,15 @@
 
 做游戏时，最难的往往不是让 AI 写第一段代码，而是让它把玩法、地图、界面和存档拆清楚，并且改一处不牵连整局。应用开发图纸库把经过验证的游戏案例变成开发起点：先看真实实玩画面和原作架构，再把选中的图纸导入 DSH 看板。AI 领到一张任务卡，就能读到这张卡涉及的规则、文件范围和验收标准。
 
-[浏览在线图纸库](https://binbin888-ai-app-blueprint-library.static.hf.space/) · [下载 DSH 安装包](https://github.com/chendb888/dsh-application-blueprint-library/releases/tag/v0.3.5-rc.1) · [反馈问题](https://github.com/chendb888/dsh-application-blueprint-library/issues)
+[浏览在线图纸库](https://binbin888-ai-app-blueprint-library.static.hf.space/) · [下载 DSH 安装包](https://github.com/chendb888/dsh-application-blueprint-library/releases) · [反馈问题](https://github.com/chendb888/dsh-application-blueprint-library/issues)
+
+## 本次更新：游戏图纸库 v1.1
+
+49 款游戏统一为一款一套标准图纸，包含整体设计、状态图、数据字典、原作源码定位、复建代码及验收记录。436 张任务卡可从新版工程图纸中的对应表查到实际文件、函数或验收证据。
+
+在 DSH 点「查看 v1.1 标准图纸」进入对应游戏详情；从网站下载带 v1.1 标记的标准包。导入 DSH 所用图纸沿用既有验收版本，不会替换已导入看板。个别实现的存档不互通，以详情说明为准。
+
+[原站标准下载](https://architecture-pattern-library.chendb8888.chatgpt.site/standard-portal#downloads) · [镜像标准下载](https://binbin888-ai-app-blueprint-library.static.hf.space/standard-portal.html#downloads)
 
 ## 你会拿到什么
 
@@ -21,11 +29,11 @@
 
 ## 在 DSH 里第一次使用
 
-1. 有 DSH 的读者可以下载 [修复版安装包（GitHub 预发行）](https://github.com/chendb888/dsh-application-blueprint-library/releases/download/v0.3.5-rc.1/dsh-application-blueprint-library-0.3.5-rc.1.tgz)，**保留 `.tgz`，不要解压**，用 DSH 的本地插件安装入口安装或更新同名「图纸库」，然后完全退出并重开 DSH。不要卸载原来的「看板」或「图片库」。
+1. 有 DSH 的读者可以下载 [GitHub 发行页上的 DSH 安装包](https://github.com/chendb888/dsh-application-blueprint-library/releases)，**保留 `.tgz`，不要解压**，用 DSH 的本地插件安装入口安装或更新同名「图纸库」，然后完全退出并重开 DSH。不要卸载原来的「看板」或「图片库」。
 2. 在 DSH 普通对话里打开「图纸库」，按玩法、引擎和评分挑一款，点「准备导入任务和上下文」。复制生成的导入指令，自己发送到这个空白项目的 DSH 对话。插件读取在线目录；新图纸上架不需要为此重新安装插件。
 3. 在**空白项目**里查看导入草案并人工确认。插件不会覆盖已有看板，也不会自动把任务标为完成。开始工作后，按当前任务读取对应资料。
 
-暂时只想看图纸？直接开[网页版](https://binbin888-ai-app-blueprint-library.static.hf.space/)，不用安装插件。v0.3.5-rc.1 是 GitHub 预发行，修复了公网图纸下载跳转导致的导入问题；已做公网与模拟宿主验收，未在 Windows DSH 真机上实测。[npm 包](https://www.npmjs.com/package/dsh-application-blueprint-library)的版本与 GitHub 预发行分开管理。
+暂时只想看图纸？直接开[网页版](https://binbin888-ai-app-blueprint-library.static.hf.space/)，不用安装插件。0.3.5 包含公网图纸下载跳转的修复，并将各游戏详情指向统一的 v1.1 图纸。已做源码和打包测试，未在 Windows DSH 真机上实测。[npm 包](https://www.npmjs.com/package/dsh-application-blueprint-library)的版本与 GitHub 预发行分开管理。
 
 ## 克隆、构建、参与改进
 

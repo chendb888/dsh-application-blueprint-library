@@ -22,13 +22,54 @@ function kindOf(n) {
  if(/INTERFACE|(?:^|[\/_-])UI[._-]|界面|操作/i.test(n))return 'interface'
  return /\.json$/i.test(n)?'data':'design'
 }
-async function get(path,limit,fetcher){
- const r=await fetcher(MIRROR+path,{redirect:'error',signal:AbortSignal.timeout(15000)})
- ok(r.ok&&r.body,'UNAVAILABLE','公开图纸地址暂不能读取')
- ok(Number(r.headers.get('Content-Length')??0)<=limit,'TOO_LARGE','文件超过允许大小')
- const parts=[];let size=0
- for await(const c of r.body){size+=c.byteLength;ok(size<=limit,'TOO_LARGE','文件超过允许大小');parts.push(Buffer.from(c))}
- return Buffer.concat(parts,size)
+const XET_HOST='us.aws.cdn.hf.co', XET_PATH=/^\/xet-bridge-us\/[a-f0-9]{24}\/[a-f0-9]{64}$/
+function checkedCDN(location){
+ // Require an unambiguous absolute URL and retain the signed query without inspecting or logging it.
+ ok(typeof location==='string'&&location.length<=8192&&/^https:\/\/us\.aws\.cdn\.hf\.co(?::443)?\/xet-bridge-us\/[a-f0-9]{24}\/[a-f0-9]{64}\?[\x21-\x7e]+$/.test(location)&&!/[#\\]/.test(location),
+  'UNSAFE_REDIRECT','公开图纸的下载跳转不符合受信地址')
+ const u=new URL(location)
+ ok(u.protocol==='https:'&&u.hostname===XET_HOST&&!u.port&&!u.username&&!u.password&&!u.hash&&XET_PATH.test(u.pathname),
+  'UNSAFE_REDIRECT','公开图纸的下载跳转不符合受信地址')
+ return u.href
+}
+async function requestDownload(url,redirect,signal,fetcher){
+ try {return await fetcher(url,{redirect,signal,credentials:'omit',referrerPolicy:'no-referrer',headers:{'Accept-Encoding':'identity'}})}
+ catch {throw err('UNAVAILABLE','公开图纸地址暂不能读取')}
+}
+function discard(r){void r.body?.cancel().catch(()=>{})}
+async function get(path,limit,fetcher,archive=false){
+ const signal=AbortSignal.timeout(archive?35000:15000)
+ let r=await requestDownload(MIRROR+path,archive?'manual':'error',signal,fetcher), cdn=false
+ if(archive&&!r.redirected&&r.status===302){
+  const location=r.headers.get('Location');discard(r)
+  const next=checkedCDN(location)
+  cdn=true
+  r=await requestDownload(next,'manual',signal,fetcher)
+ }
+ try{
+  ok(!r.redirected&&!(r.status>=300&&r.status<400),'UNSAFE_REDIRECT','公开图纸的下载跳转不符合受信地址')
+  ok(r.status===200&&r.body,'UNAVAILABLE','公开图纸地址暂不能读取')
+  const encoding=r.headers.get('Content-Encoding')
+  ok(!encoding||encoding.toLowerCase()==='identity','BAD_LENGTH','下载内容编码不符合要求')
+  const declared=r.headers.get('Content-Length')
+  ok(declared===null?!cdn:/^(?:0|[1-9]\d*)$/.test(declared)&&Number.isSafeInteger(Number(declared)),'BAD_LENGTH','下载长度无法核对')
+  const expected=declared===null?null:Number(declared)
+  ok(expected===null||expected<=limit,'TOO_LARGE','文件超过允许大小')
+  const parts=[];let size=0
+  try{
+   for await(const c of r.body){
+    size+=c.byteLength
+    ok(size<=limit,'TOO_LARGE','文件超过允许大小')
+    ok(expected===null||size<=expected,'BAD_LENGTH','下载长度不匹配')
+    parts.push(Buffer.from(c))
+   }
+  }catch(e){
+   if(e?.code==='TOO_LARGE'||e?.code==='BAD_LENGTH')throw e
+   throw err('UNAVAILABLE','公开图纸读取中断')
+  }
+  ok(expected===null||size===expected,'BAD_LENGTH','下载长度不匹配')
+  return Buffer.concat(parts,size)
+ }finally{discard(r)}
 }
 function readMaster(b){
  ok(b.length>=22,'BAD_ZIP','缺少 ZIP 目录')
@@ -85,7 +126,7 @@ async function packageFor(game,sha,fetcher){
  ok(c.schemaVersion===1&&Array.isArray(c.entries),'BAD_CATALOG','公开目录格式已变更')
  const rows=c.entries.filter(e=>e?.id===game)
  ok(rows.length===1&&rows[0].masterSha256===sha,'CHANGED','所选图纸版本已经变化，请重新生成导入指令')
- const z=await get('/'+game+'-master.zip',8*mb,fetcher)
+ const z=await get('/'+game+'-master.zip',8*mb,fetcher,true)
  ok(hash(z)===sha,'HASH_MISMATCH','下载包与所选版本不一致，没有写入')
  const {docs,omitted}=readMaster(z)
  return {game,sha,title:plain(rows[0].title,120),summary:plain(rows[0].summary,250),docs,omitted,b:normalized(JSON.parse(docs.get('blueprint.json')))}

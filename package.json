@@ -1,8 +1,8 @@
 {
   "name": "dsh-application-blueprint-library",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "type": "module",
-  "description": "同步正式图纸，并把固定游戏资料交给 DSH 看板与模型",
+  "description": "把可复验的游戏图纸同步到 DSH，按任务读取源码定位、规则与验收资料。",
   "meta": {
     "title": "应用开发图纸库",
     "description": "自动同步、按图纸版本导入新看板、按任务读取玩法与验收资料。"
@@ -41,7 +41,7 @@
   },
   "scripts": {
     "build": "python3 build.py",
-    "test": "node --test smoke.test.mjs context.test.mjs"
+    "test": "node --test smoke.test.mjs context.test.mjs redirect.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -54,5 +54,12 @@
   "license": "UNLICENSED",
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "keywords": [
+    "dsh",
+    "game-development",
+    "blueprint",
+    "task-board",
+    "ai"
+  ]
 }
