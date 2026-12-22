@@ -1,10 +1,16 @@
-# 应用开发图纸库 · DSH 插件
+# Application Blueprint Library · 应用图纸库
+
+**Browse 49 reproducible game blueprints, view source and acceptance docs, or import them into a blank DSH project so the AI reads rules and acceptance criteria per task.**
 
 **挑一款游戏，拿到可复验的开发图纸，再让 AI 按任务把你的版本做出来。**
 
 做游戏时，最难的往往不是让 AI 写第一段代码，而是让它把玩法、地图、界面和存档拆清楚，并且改一处不牵连整局。应用开发图纸库把经过验证的游戏案例变成开发起点：先看真实实玩画面和原作架构，再把选中的图纸导入 DSH 看板。AI 领到一张任务卡，就能读到这张卡涉及的规则、文件范围和验收标准。
 
 [浏览在线图纸库](https://binbin888-ai-app-blueprint-library.static.hf.space/) · [下载 DSH 安装包](https://github.com/chendb888/dsh-application-blueprint-library/releases) · [反馈问题](https://github.com/chendb888/dsh-application-blueprint-library/issues)
+
+## 0.3.6 更新说明
+
+- 统一双语命名格式：英文在前、中文在后（Application Blueprint Library · 应用图纸库）；README 标题、包描述、meta 与关键词改为中英双语。
 
 ## 本次更新：游戏图纸库 v1.1
 
