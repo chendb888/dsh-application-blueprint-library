@@ -1,6 +1,6 @@
 # Application Blueprint Library · 应用图纸库
 
-**Browse 49 reproducible game blueprints, view source and acceptance docs, or import them into a blank DSH project so the AI reads rules and acceptance criteria per task.**
+**Browse 77 reproducible game blueprints, view source and acceptance docs, or import them into a blank DSH project so the AI reads rules and acceptance criteria per task.**
 
 **挑一款游戏，拿到可复验的开发图纸，再让 AI 按任务把你的版本做出来。**
 
@@ -14,15 +14,15 @@
 
 - 项目：Application Blueprint Library · 应用图纸库
 - 包名：dsh-application-blueprint-library
-- 适用版本：v0.3.7
+- 适用版本：v0.3.8
 - 源码：https://github.com/chendb888/dsh-application-blueprint-library
 
 ### 功能清单（全部功能）
-- **游戏图纸库**：按类型和评分浏览 49 套可复验的游戏图纸，含真实实玩画面与原作架构。
+- **游戏图纸库**：按类型和评分浏览 77 套可复验的游戏图纸，含真实实玩画面与原作架构。
 - **查看源码与验收**：查看图纸对应的源码定位、规则与验收标准文档。
 - **导入 DSH 项目**：把选中的图纸导入空白 DSH 项目，生成看板与任务卡。
 - **AI 按任务读图纸**：AI 领到任务卡后按任务读取该卡涉及的规则、文件范围和验收标准。
-- **离线目录快照**：内置 49 款游戏离线目录快照，联网时跟随正式目录更新。
+- **离线目录快照**：内置 77 款游戏离线目录快照，联网时跟随正式目录更新。
 - **不覆盖已有看板**：导入是增量操作，不替换已有看板或已导入内容。
 
 ### 如何使用
@@ -35,6 +35,12 @@
 4. 不会用怎么办（给 AI 的指引）：按功能清单逐条解释，先请用户选一款游戏；需要导入时调用图纸库的导入流程。
 
 
+## 0.3.8 更新说明
+
+- 正式、显示、六维评分、引擎目录及内置离线快照统一为 77 款，沿用正式图纸 SHA-256 与版本。
+- 离线可查询同版本六维评分；保留已有看板与任务上下文；旧的较少条目缓存不覆盖较新的打包目录。
+- 新增发布一致性测试，拒绝部分目录、错误版本及评分。
+
 ## 0.3.7 更新说明
 
 - 项目介绍 README 新增「AI 卡片（AI Usage Card）」章节：全部功能 + 如何使用 + v0.3.7，供 AI 读取并教用户使用（发布前门禁要求）。
@@ -45,7 +51,7 @@
 
 ## 本次更新：游戏图纸库 v1.1
 
-49 款游戏统一为一款一套标准图纸，包含整体设计、状态图、数据字典、原作源码定位、复建代码及验收记录。436 张任务卡可从新版工程图纸中的对应表查到实际文件、函数或验收证据。
+77 款游戏统一为一款一套标准图纸，包含整体设计、状态图、数据字典、原作源码定位、复建代码及验收记录。任务卡可从新版工程图纸中的对应表查到实际文件、函数或验收证据。
 
 在 DSH 点「查看 v1.1 标准图纸」进入对应游戏详情；从网站下载带 v1.1 标记的标准包。导入 DSH 所用图纸沿用既有验收版本，不会替换已导入看板。个别实现的存档不互通，以详情说明为准。
 

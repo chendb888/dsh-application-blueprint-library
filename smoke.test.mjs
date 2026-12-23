@@ -50,3 +50,22 @@ packageTest('client registers exactly its npm package name with the host',()=>{
  packageAssert.equal(c.match(/\bid:\s*['"]([^'"]+)['"]/)[1],m.name)
  packageAssert.ok(c.includes('插件 '+m.version))
 })
+
+test('release snapshot validates complete formal, display, rating and engine revisions and old cache cannot regress',()=>{
+  const p=JSON.parse(client.match(/const PACK=(\{[^\n]+\})\n/)[1])
+  const source=read('client-template.js')
+  let cache=null
+  const parser=vm.runInNewContext(source.slice(source.indexOf('    const idOK'),source.indexOf('    async function limitedText'))+'\n;({parseBase,parseDisplay,parseQuality,seed})',{JSON_LIMIT:1024*1024,PACK:p,CACHE:'test',localStorage:{getItem:()=>cache}})
+  const b=parser.parseBase(p.base),d=parser.parseDisplay(p.display,b),q=parser.parseQuality(p.quality,b)
+  const engines=JSON.parse(zip('catalogue-v1-engines.json'))
+  assert.equal(b.rows.size,77);assert.equal(d.total,77);assert.equal(q.size,77)
+  assert.equal(engines.revision,b.base.revision);assert.deepEqual(Object.keys(engines.entries).sort(),[...b.rows.keys()].sort())
+  const stale=JSON.parse(p.display);stale.revision='a'.repeat(64)
+  assert.throws(()=>parser.parseDisplay(JSON.stringify(stale),b),/revision mismatch/)
+  const partial=JSON.parse(p.display);partial.entries.pop()
+  assert.throws(()=>parser.parseDisplay(JSON.stringify(partial),b))
+  const bad=JSON.parse(p.quality);bad.entries[Object.keys(bad.entries)[0]].total='4.000'
+  assert.throws(()=>parser.parseQuality(JSON.stringify(bad),b),/strict gate/)
+  cache=JSON.stringify({checked:1,format:'display-v1',raw:JSON.stringify(stale),baseRaw:p.base,qualityRaw:p.quality})
+  assert.equal(parser.seed().total,77);assert.equal(parser.seed().quality.size,77);assert.equal(parser.seed().mode,'stock')
+})

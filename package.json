@@ -1,11 +1,11 @@
 {
   "name": "dsh-application-blueprint-library",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "type": "module",
   "description": "Application Blueprint Library · 应用图纸库 — Sync reproducible game blueprints to DSH; AI reads rules, source pointers and acceptance docs per task. | 把可复验的游戏图纸同步到 DSH，按任务读取源码定位、规则与验收资料。",
   "meta": {
     "title": "Application Blueprint Library · 应用图纸库",
-    "description": "Application Blueprint Library: browse 49 reproducible game blueprints, view source and acceptance docs, or import into a blank DSH project so the model reads rules and acceptance criteria per task. | 按类型和评分浏览 49 套可复验游戏图纸，查看源码与验收文档，或导入空白 DSH 项目，让模型按任务读取规则与验收标准。"
+    "description": "Application Blueprint Library: browse 77 reproducible game blueprints, view source and acceptance docs, or import into a blank DSH project so the model reads rules and acceptance criteria per task. | 按类型和评分浏览 77 套可复验游戏图纸，查看源码与验收文档，或导入空白 DSH 项目，让模型按任务读取规则与验收标准。"
   },
   "icon": "./icon.svg",
   "files": [

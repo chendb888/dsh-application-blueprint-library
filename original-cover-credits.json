@@ -1,152 +1,542 @@
 {
-  "triplea": {
-    "credit": "《纸湾轮值》原创离线游戏实际游玩截图，非 TripleA 原作素材。",
-    "sha256": "73f19b4727e7ba3c35a8a89cb5c1693f0284e13e1ffb470eed6e61c6d87b2a2e",
-    "file": "triplea-play.png",
-    "origin": "独立复建实玩"
+  "etterna": {
+    "file": "etterna-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-etterna-play.png",
+    "publishedCredit": "原创《四轨校拍室》A 的第三首正式实跑，首拍实际命中。",
+    "origin": "独立复建实玩",
+    "sha256": "e183ecb054f639c9af20b81e27738db4acf9862ad50ea6bdf3d9c8d6bf6da570"
   },
-  "hyperrogue": {
-    "credit": "《回纹折图》真实游玩截图：纸图、方向门与实际轨迹。不是 HyperRogue 原作画面。",
-    "sha256": "c10b4e2dad38c24a18a66d0aed53d96d3f320a930d6c03e9286cbe797c180261",
-    "file": "hyperrogue-play.png",
-    "origin": "独立复建实玩"
+  "friday-night-funkin": {
+    "file": "friday-night-funkin-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-friday-night-funkin-play.png",
+    "publishedCredit": "原创《灯场换拍》实现B局中1280×800实拍：晚台补拍和舞台交棒提示；不是原作",
+    "origin": "独立复建实玩",
+    "sha256": "f291798d05c157e099ee2da0221d43dddca1d2e88d9722e2bc45b27cab2250ff"
+  },
+  "valyria-tear": {
+    "file": "valyria-tear-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-valyria-tear-play.png",
+    "publishedCredit": "原创《三席织灯》实际运行：暖台终馆第38拍，三席各站到实格，前房两票实接后亮起细边。非原作画面。",
+    "origin": "独立复建实玩",
+    "sha256": "62b43e1c698bebff28a657c15b98d8222fe076fb55e82b33b0708108c69f45ce"
+  },
+  "ambermoon-net": {
+    "file": "ambermoon-net-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-ambermoon-net-play.png",
+    "publishedCredit": "原创《双门展簿》B 实际运行：光尺室第62拍，朝北，黄铜定线窗刚打开。非原作截图。",
+    "origin": "独立复建实玩",
+    "sha256": "dade4da903635953821b4deee3c186f99035bf8c82167c8aaab9e05bc988af5b"
+  },
+  "stendhal": {
+    "file": "stendhal-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-stendhal-play.png",
+    "publishedCredit": "原创《河渡递签》B 局中实际截图：中转房同席会签与标桩图例，非原作画面",
+    "origin": "独立复建实玩",
+    "sha256": "645cade86e945d3267ccefecaa89695cb4602f6e4b5a311421cbe0eafb79ff29"
+  },
+  "tome4": {
+    "file": "tome4-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-tome4-play.png",
+    "publishedCredit": "原创《灯信渡册》复建版实际游玩画面：测线员在外窗木坊找到见证人。非 Tales of Maj’Eyal 原作截图。",
+    "origin": "独立复建实玩",
+    "sha256": "97cf21cc19b60b67e31794b2112ac0a0a97c21a89d3a886f6251baa6296e891c"
   },
   "naev": {
     "credit": "《舷窗回信》真实运行截屏：第三章，窗口办理结尾前",
     "sha256": "d167be841ba0a433c15c142981ba7dda7b6040673fd3b0b7946b3791a0584b36",
     "file": "naev-play.png",
-    "origin": "独立复建实玩"
-  },
-  "rocksndiamonds": {
-    "credit": "《纸坠双槽》真实运行截屏：共槽第三板，两枚纸坠尚在运动",
-    "sha256": "f440f65e480e5aea663d440d0174dab68256947678f4ba9ebd03b735b258166e",
-    "file": "rocksndiamonds-play.png",
-    "origin": "独立复建实玩"
-  },
-  "space-station-14": {
-    "credit": "《纸舱花簿》真实游戏画面：双稿路线锁齐后，对照纸盒分配",
-    "sha256": "0eb485ea0f2fe709d858ab53e17dfc9da4bad275e4c62065f61e3a76994e704e",
-    "file": "space-station-14-play.png",
-    "origin": "独立复建实玩"
-  },
-  "srb2": {
-    "credit": "《斜庭送笺》验收 A 的真实运行截屏：第三庭，纸车起跳后",
-    "sha256": "ce5a92f04f70f081acdb355fea14f12e88e886bc51d53cb9dd73c1c48a53364b",
-    "file": "srb2-play.png",
-    "origin": "独立复建实玩"
-  },
-  "freeciv": {
-    "credit": "独立复建 B 的手审流程实际运行画面，待主持确认",
-    "sha256": "a15e1ca7ad4457945c67c179f9d0948acfacde5154e136e085511be9f22c8d58",
-    "file": "freeciv-play.png",
-    "origin": "独立复建实玩"
-  },
-  "widelands": {
-    "credit": "独立复建 A · 芦湾镇第 3 拍：两个出口并行",
-    "sha256": "3c13e74e2e796fe0e95e9e06c51c7d81b380f3583900e60a54e7c9f1bfc86876",
-    "file": "widelands-play.png",
-    "origin": "独立复建实玩"
-  },
-  "daggerfall-unity": {
-    "credit": "独立 B 版第二章真实第一人称看向装订走廊的一刻",
-    "sha256": "d35eeba43ceb0116cc3a13bade04f95e2c7172c9a0dd7dfbc80e430c3e9fc0ea",
-    "file": "daggerfall-unity-play.png",
-    "origin": "独立复建实玩"
+    "origin": "原版实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-naev-play.png",
+    "publishedCredit": "《舷窗回信》真实运行截屏：第三章，窗口办理结尾前"
   },
   "illarion": {
     "credit": "独立 A 版第三章公开路线真实当角视图与待交记录",
     "sha256": "c71984c1bafe77f1349a6ec7e2bc3c979b27d4b311d2ffbbfc35ec836fa2f1ce",
     "file": "illarion-play.png",
-    "origin": "独立复建实玩"
-  },
-  "flightgear": {
-    "credit": "独立 A 版第三站合证实机：切窗时锁仍在但别窗不显示读数",
-    "sha256": "c5c6891eb96396b0f36cfbdfdfc6c02333d1a09ae6c56455dd489ba3ba0c8284",
-    "file": "flightgear-play.png",
-    "origin": "独立复建实玩"
-  },
-  "nethack": {
-    "credit": "独立 A 版真实第三室正在交接截图",
-    "sha256": "eb144391ba1c68b234a9ae277711b062576973a94391a2917c062df60230a8bf",
-    "file": "nethack-play.png",
-    "origin": "独立复建实玩"
-  },
-  "shattered-pixel-dungeon": {
-    "credit": "独立 A 版实际截图：种子21第三层图鉴开门等待转层",
-    "sha256": "5a8fae469feec19fbbdd98e40c0cb91161dd9dc75ddc1cef19eab169c218b70f",
-    "file": "shattered-pixel-dungeon-play.png",
-    "origin": "独立复建实玩"
-  },
-  "empty-epsilon": {
-    "credit": "原创独立 A 第三场实机，已交接的测绘和校准角色状态",
-    "sha256": "fa7f54ee2516ef30c549446d54324625afea728c1789ef8ab6bdfdd29b6ead0b",
-    "file": "empty-epsilon-play.png",
-    "origin": "独立复建实玩"
-  },
-  "arx-libertatis": {
-    "credit": "原创独立 A 第三室第一人称实机，门还关闭，手中有灯",
-    "sha256": "40bd2f7b714c0d3aeab44e90b41575fe232bc175a5a3c25aeb1c903fdb969309",
-    "file": "arx-libertatis-play.png",
-    "origin": "独立复建实玩"
-  },
-  "zeroad": {
-    "credit": "《谷仓驿谱》实机画面",
-    "sha256": "0a015a67bdc68caa0cb9237f1073100aa21a34a3b602804561d446510e3e6225",
-    "file": "zeroad-play.png",
-    "origin": "独立复建实玩"
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-illarion-play.png",
+    "publishedCredit": "独立 A 版第三章公开路线真实当角视图与待交记录"
   },
   "veloren": {
     "credit": "《苔谷学徒》独立实现 A 第二章核实目录与证人后的实际游玩画面；非 Veloren 原版。",
     "sha256": "6f26c6924dbe402eda545dee569311f522b34694e75fa74d198b81345c8fe3a3",
     "file": "veloren-play.png",
-    "origin": "独立复建实玩"
-  },
-  "lichess": {
-    "credit": "本库独立复建版实机截图，非上游原作截图。投递模式首盘，人机对走后第 2 拍。",
-    "sha256": "f6ed30983ddb4fa47d906d2938c7ce51686a10d5241594d72b53167737dcd118",
-    "file": "lichess-play.png",
-    "origin": "独立复建实玩"
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-veloren-play.png",
+    "publishedCredit": "《苔谷学徒》独立实现 A 第二章核实目录与证人后的实际游玩画面；非 Veloren 原版。"
   },
   "uqm": {
     "credit": "本库独立复建版实机截图，非上游原作截图。第一星群，完成停站考察并向中转站航行第 1 拍。",
     "sha256": "a7f16938f1d944ebca15c7becb792baa7c5dde6d40c2e16720565bc201f16330",
     "file": "uqm-play.png",
-    "origin": "独立复建实玩"
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-uqm-play.png",
+    "publishedCredit": "本库独立复建版实机截图，非上游原作截图。第一星群，完成停站考察并向中转站航行第 1 拍。"
   },
-  "openclonk": {
-    "credit": "独立复建版 A：协作第一工地，第8拍；完成修理、使用支撑、携带纸件尚未入库",
-    "sha256": "f06ad1424cdc3019f664be2469968bf384581e9cd891aa42e42f634af3603fbe",
-    "file": "openclonk-play.png",
-    "origin": "独立复建实玩"
+  "warzone-2100": {
+    "file": "warzone-2100-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-warzone-2100-play.png",
+    "publishedCredit": "《回潮工坊》复建版游戏实拍：浮板首载4箱，横跨夜水。非 Warzone 2100 原版素材。",
+    "origin": "独立复建实玩",
+    "sha256": "13ca171fc5d7bae008293e4e1e50abe568fab7b52bbb3e63c2cfc5bca295d78e"
   },
-  "mindustry": {
-    "credit": "独立复建版 A：一号厂区联接网布局运行第8拍，生产机器已有真实产量和运输缓冲",
-    "sha256": "72d21fe622ff056a3893e353e12bb25ab74b0b97cc6472ca76a1e6f9e640eea0",
-    "file": "mindustry-play.png",
-    "origin": "独立复建实玩"
+  "zero-k": {
+    "file": "zero-k-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-zero-k-play.png",
+    "publishedCredit": "《雾脊测绘局》原创独立 B 版实玩：第三章夜班，测绘车、真实三维地貌与连线。非 Zero-K 原版素材。",
+    "origin": "独立复建实玩",
+    "sha256": "bfb63fb71ddf64bf9ac80a9d0db8c956b76f64d6edd53105f40cb2992e86a1d2"
   },
-  "openrct2": {
-    "credit": "独立复建版 B：独立 B 版第二座主题园区实际绕岩铺路，设施开始排队",
-    "sha256": "60d2965bce3f92387ae3d34ff63022cdb3f202065d6847d73317970e6f746311",
-    "file": "openrct2-play.png",
-    "origin": "独立复建实玩"
+  "triplea": {
+    "credit": "《纸湾轮值》原创离线游戏实际游玩截图，非 TripleA 原作素材。",
+    "sha256": "73f19b4727e7ba3c35a8a89cb5c1693f0284e13e1ffb470eed6e61c6d87b2a2e",
+    "file": "triplea-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-triplea-play.png",
+    "publishedCredit": "《纸湾轮值》原创离线游戏实际游玩截图，非 TripleA 原作素材。"
   },
-  "doom": {
-    "credit": "独立复建版 B：雾塔信标：用原公开路线开启电源门后的真实第一人称视点，完全匹配冻结的开门视线和档案状态；无战斗。",
-    "sha256": "03d681f550900a5c648a7295e622ee0535acdb3a6f684267ddd6b391bd9651e4",
-    "file": "doom-play.png",
-    "origin": "独立复建实玩"
+  "freeciv": {
+    "credit": "独立复建 B 的手审流程实际运行画面，待主持确认",
+    "sha256": "a15e1ca7ad4457945c67c179f9d0948acfacde5154e136e085511be9f22c8d58",
+    "file": "freeciv-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-freeciv-play.png",
+    "publishedCredit": "独立复建 B 的手审流程实际运行画面，待主持确认"
+  },
+  "zeroad": {
+    "credit": "《谷仓驿谱》实机画面",
+    "sha256": "0a015a67bdc68caa0cb9237f1073100aa21a34a3b602804561d446510e3e6225",
+    "file": "zeroad-play.png",
+    "origin": "原版实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-zeroad-play.png",
+    "publishedCredit": "《谷仓驿谱》实机画面"
   },
   "openra": {
     "credit": "独立复建版 A：三旗布阵：真新局后 A 小队向东，推进第3拍，旗标、指挥面板与队伍同时可见。",
     "sha256": "0fe65c8b5b15c4f37abccbb9f7e81f6bc2769c8014f61e13ae84301fe27e6ffe",
     "file": "openra-play.png",
-    "origin": "独立复建实玩"
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-openra-play.png",
+    "publishedCredit": "独立复建版 A：三旗布阵：真新局后 A 小队向东，推进第3拍，旗标、指挥面板与队伍同时可见。"
+  },
+  "wesnoth": {
+    "file": "wesnoth-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-wesnoth-original.jpg",
+    "publishedCredit": "原版实机 1.12.0 · Battle for Wesnoth developers",
+    "origin": "原版实玩"
+  },
+  "tuxmath-factoroids": {
+    "file": "tuxmath-factoroids-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-tuxmath-factoroids-original.jpg",
+    "publishedCredit": "Debian 正式发行，本机真实首波截图",
+    "origin": "原版实玩"
+  },
+  "neverball": {
+    "file": "neverball-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-neverball-original.jpg",
+    "publishedCredit": "2026-12-21 网页构建 原版实玩截帧",
+    "origin": "原版实玩"
+  },
+  "supertux-advance": {
+    "file": "supertux-advance-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-supertux-advance-play.png",
+    "publishedCredit": "原创新作真实局内截帧",
+    "origin": "独立复建实玩",
+    "sha256": "df9c378c694b4714815bf7eeceed8b31cd94ed94368c9a5c4f270308e4df71e3"
+  },
+  "cave-story-nxengine": {
+    "file": "cave-story-nxengine-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-cave-story-nxengine-play.png",
+    "publishedCredit": "原创《折光廊票》复建实玩：持票角色正在上扬风廊腾空，旗和风力数值同步改变。不是《洞窟物语》原作画面。",
+    "origin": "独立复建实玩",
+    "sha256": "f58ccc6b60bae11e0f61b7d3d9edd58b590b78ce29c4402ac77ea1372bd709cd"
+  },
+  "taisei": {
+    "file": "taisei-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-taisei-play.png",
+    "publishedCredit": "原创《回纹巡灯》复建版实玩：精读巡检在卷流岔桥第82拍，采了两枚灯签，巡灯仍在场内。不是 Taisei 原作画面。",
+    "origin": "独立复建实玩",
+    "sha256": "60cbb7bebefe95d4ffbd008ee947632f4c3ba683b8cf3cfe4776f02f09437a43"
+  },
+  "srb2": {
+    "credit": "《斜庭送笺》验收 A 的真实运行截屏：第三庭，纸车起跳后",
+    "sha256": "ce5a92f04f70f081acdb355fea14f12e88e886bc51d53cb9dd73c1c48a53364b",
+    "file": "srb2-play.png",
+    "origin": "原版实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-srb2-play.png",
+    "publishedCredit": "《斜庭送笺》验收 A 的真实运行截屏：第三庭，纸车起跳后"
+  },
+  "caped": {
+    "file": "caped-reproduction.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-caped-reproduction.jpg",
+    "publishedCredit": "原创B第三关实际成功截帧，非原作截图",
+    "origin": "独立复建实玩",
+    "sha256": "e9a7bc2bfb780fcd0d0ad643a4c17c2fe39096a464ff8469f007cc7b7bbca666"
+  },
+  "cube-composer": {
+    "file": "cube-composer-reproduction.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-cube-composer-reproduction.jpg",
+    "publishedCredit": "原创B第三关实际成功截帧，非原作截图",
+    "origin": "独立复建实玩",
+    "sha256": "349693e74e24c69828860e9493cfde4421c6e73c4a9f3308270e17f97bcdbd20"
+  },
+  "lightbot": {
+    "file": "lightbot-reproduction.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-lightbot-reproduction.jpg",
+    "publishedCredit": "原创B第三关实际成功截帧，非原作截图",
+    "origin": "独立复建实玩",
+    "sha256": "d95a471a48f99e33e4f3941de7aecc3a47cd146ca814882748f1bdf81cf7f69c"
+  },
+  "quantum-game": {
+    "file": "quantum-game-reproduction.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-quantum-game-reproduction.jpg",
+    "publishedCredit": "原创B第三关实际成功截帧，非原作截图",
+    "origin": "独立复建实玩",
+    "sha256": "982dc9d7f7387618b88edca878b3f4b380e0432c940ca635ae52e7ef91c1a45a"
+  },
+  "sinerider": {
+    "file": "sinerider-reproduction.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-sinerider-reproduction.jpg",
+    "publishedCredit": "原创B分段函数真实通关，非原作截图",
+    "origin": "独立复建实玩",
+    "sha256": "c91694553c59e5b403febf742d83300063ffb61054704405c8c4251ed46d8028"
+  },
+  "square-packing": {
+    "file": "square-packing-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-square-packing-original.jpg",
+    "publishedCredit": "作者原作第二关真实通关截图",
+    "origin": "原版实玩"
+  },
+  "nodulus": {
+    "file": "nodulus-reproduction.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-nodulus-reproduction.jpg",
+    "publishedCredit": "原创B实际第三关8推通关截图 · 非原版素材",
+    "origin": "独立复建实玩",
+    "sha256": "dece8cf7d1cef4cebb25c210c9b880c4c8681b387a5ef760d3dac820e744a1ec"
+  },
+  "equal-to-p": {
+    "file": "equal-to-p-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-equal-to-p-original.jpg",
+    "publishedCredit": "原版第三关 D=D 实际通关截图 · GPL许可及署名详见标准包",
+    "origin": "原版实玩"
+  },
+  "blockly-games": {
+    "file": "blockly-games-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-blockly-games-original.jpg",
+    "publishedCredit": "原版数学电影第3关实际通关截图 · Apache源许可详见标准包",
+    "origin": "原版实玩"
+  },
+  "menace": {
+    "file": "menace-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-menace-original.jpg",
+    "publishedCredit": "原作者 MIT 程序实际对局及签数截图 · 许可详见标准包",
+    "origin": "原版实玩"
+  },
+  "magiccube4d": {
+    "file": "magiccube4d-original.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-magiccube4d-original.png",
+    "publishedCredit": "网页移植作者公开真实扭转截图 · 原作及移植许可详见标准包",
+    "origin": "原版实玩"
+  },
+  "hackenbush": {
+    "file": "hackenbush-original.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-hackenbush-original.png",
+    "publishedCredit": "原作者 fi-le 公开对局画面 · 许可详见标准包",
+    "origin": "原版实玩"
+  },
+  "xye": {
+    "file": "xye-original.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-xye-original.png",
+    "publishedCredit": "原版第三关真实截帧 · Ancestral 主题：Miguel Angel Soliz Kuncar",
+    "origin": "原版实玩"
+  },
+  "magentas-maze": {
+    "file": "magentas-maze-original.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-magentas-maze-original.png",
+    "publishedCredit": "正式 DOS 发布版，原版MATH7 实际手持数字9",
+    "origin": "原版实玩"
+  },
+  "pingus": {
+    "file": "pingus-original.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-pingus-original.png",
+    "publishedCredit": "正式 Linux 发布版，原版首关挖通后的实际画面",
+    "origin": "原版实玩"
+  },
+  "pathological": {
+    "file": "pathological-original.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-pathological-original.png",
+    "publishedCredit": "正式 Linux 发布版，原版首关分球实际画面",
+    "origin": "原版实玩"
+  },
+  "numpty-physics": {
+    "file": "numpty-physics-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-numpty-physics-original.jpg",
+    "publishedCredit": "正式 Linux 版，原版首课绘形实机截图",
+    "origin": "原版实玩"
+  },
+  "gcompris": {
+    "file": "gcompris-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-gcompris-original.jpg",
+    "publishedCredit": "作者签名 Linux 26.2，天平原版实机截图",
+    "origin": "原版实玩"
+  },
+  "hex-a-hop": {
+    "file": "hex-a-hop-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-hex-a-hop-original.jpg",
+    "publishedCredit": "Debian 正式发行，本机真实首关截图",
+    "origin": "原版实玩"
+  },
+  "chroma": {
+    "file": "chroma-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-chroma-original.jpg",
+    "publishedCredit": "作者网页原版自有首关实玩截帧",
+    "origin": "原版实玩"
+  },
+  "circuit-artist": {
+    "file": "circuit-artist-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-circuit-artist-original.jpg",
+    "publishedCredit": "作者网页实玩截帧（Wires）",
+    "origin": "原版实玩"
+  },
+  "enigma": {
+    "file": "enigma-original.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-enigma-original.png",
+    "publishedCredit": "1.30 原版实玩截帧",
+    "origin": "原版实玩"
+  },
+  "fish-fillets-ng": {
+    "file": "fish-fillets-ng-original.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-fish-fillets-ng-original.png",
+    "publishedCredit": "1.0.1 原版实玩截帧",
+    "origin": "原版实玩"
+  },
+  "system-syzygy": {
+    "file": "system-syzygy-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-system-syzygy-play.png",
+    "publishedCredit": "原创《三幕拼页》B 实际运行：刻钟室正在排节律卡，第一枚凭片已获得。非原作画面。",
+    "origin": "独立复建实玩",
+    "sha256": "bf2b74897a8bb2217ee2ea73bf407f1e93d1805fe9145c1e61024af944bba462"
+  },
+  "panel-attack": {
+    "file": "panel-attack-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-panel-attack-play.png",
+    "publishedCredit": "《双窗连纹》原创实现 A 实际运行：晚窗第二房刚拆灰盒、下拍显色。非原作画面。",
+    "origin": "独立复建实玩",
+    "sha256": "b5e2ba07da70684a45881a2f0be2579657148ef9366d7b3eb9e28e5682cd1d17"
+  },
+  "drod-the-second-sky": {
+    "file": "drod-the-second-sky-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-drod-the-second-sky-play.png",
+    "publishedCredit": "原创《彩窗接力》实现 B 游戏内实拍，晚班第79步两窗亮起；非原版",
+    "origin": "独立复建实玩",
+    "sha256": "2499895acdbaee3a1c71e283fcffe8e2dd22f2aec9a8c7602addcb5847559b0f"
+  },
+  "rocksndiamonds": {
+    "credit": "《纸坠双槽》真实运行截屏：共槽第三板，两枚纸坠尚在运动",
+    "sha256": "f440f65e480e5aea663d440d0174dab68256947678f4ba9ebd03b735b258166e",
+    "file": "rocksndiamonds-play.png",
+    "origin": "原版实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-rocksndiamonds-play.png",
+    "publishedCredit": "《纸坠双槽》真实运行截屏：共槽第三板，两枚纸坠尚在运动"
+  },
+  "lichess": {
+    "credit": "本库独立复建版实机截图，非上游原作截图。投递模式首盘，人机对走后第 2 拍。",
+    "sha256": "f6ed30983ddb4fa47d906d2938c7ce51686a10d5241594d72b53167737dcd118",
+    "file": "lichess-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-lichess-play.png",
+    "publishedCredit": "本库独立复建版实机截图，非上游原作截图。投递模式首盘，人机对走后第 2 拍。"
+  },
+  "armagetron-advanced": {
+    "file": "armagetron-advanced-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-armagetron-advanced-original.jpg",
+    "publishedCredit": "作者发行原版真实本机对局截帧",
+    "origin": "原版实玩"
+  },
+  "super-tilt-bro": {
+    "file": "super-tilt-bro-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-super-tilt-bro-play.png",
+    "publishedCredit": "原创《三阶踏灯赛》实际第1站上阶比赛画面：左席跳到高度8，右席仍站在高度4的实体平台，均已取得三盏灯。非原作画面。",
+    "origin": "独立复建实玩",
+    "sha256": "cb49f4951b2d5470ccc6bdb4570395fba27d811451e83546e287a6f1403bef2f"
+  },
+  "ring-racers": {
+    "file": "ring-racers-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-ring-racers-play.png",
+    "publishedCredit": "原创《折电车队》复建版实玩：归环电站第2圈，交接后余卷正沿右道行驶；双车余电分开显示。不是 Ring Racers 原作画面。",
+    "origin": "独立复建实玩",
+    "sha256": "9e9f0f52187acbb45cdfabaad9dc1e81c28ccdc778cba641344ee25a701aee4a"
+  },
+  "xonotic": {
+    "file": "xonotic-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-xonotic-play.png",
+    "publishedCredit": "《折光报时站》复建版第三视角真实实玩：棱镜堤环第22拍，测距体越过断槽，下一枚牌可见。非 Xonotic 原作画面。",
+    "origin": "独立复建实玩",
+    "sha256": "a1d7e4c752d656199fc01ee83dd0fd7a4f34808eb41eddf593bfbc4689eebcdf"
+  },
+  "supertuxkart": {
+    "file": "supertuxkart-original-0.6.2.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-supertuxkart-original-0.6.2.png",
+    "publishedCredit": "原版实机截图 0.6.2 · RJaguar3；游戏开发团队；雪地赛道 Canis Lupus；速度表 Andreas Billing、企鹅图标 Enrico Billing",
+    "origin": "原版实玩"
+  },
+  "evolution-trust": {
+    "file": "evolution-trust-reproduction.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-evolution-trust-reproduction.jpg",
+    "publishedCredit": "原创B第三关实际成功截帧，非原作截图",
+    "origin": "独立复建实玩",
+    "sha256": "e588983a5f790a7c119c1b9a1479a87229592123b0eedda899975613bc998358"
+  },
+  "endless-sky": {
+    "file": "endless-sky-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-endless-sky-play.png",
+    "publishedCredit": "原创《潮印结账台》正式第三幕实况，库存、码头与已核章票。",
+    "origin": "独立复建实玩",
+    "sha256": "ff1d4f36683681283a9f28c4299d457f5b5065cc18447732d13989b373ef069b"
+  },
+  "corsixth": {
+    "file": "corsixth-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-corsixth-play.png",
+    "publishedCredit": "原创《雨棚修复站》复建版实玩：西雨廊正门开放、侧门关闭，维修与复核各有一件在台，其他工件仍排队或在车上。不是 CorsixTH 原作画面。",
+    "origin": "独立复建实玩",
+    "sha256": "cabcb1bb92bf5a9edea385e267f434eb46fe6d25c32fa772d3f7152dc7187ce6"
+  },
+  "two-hours-one-life": {
+    "file": "two-hours-one-life-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-two-hours-one-life-play.png",
+    "publishedCredit": "原创《潮埠三代》复建版实玩。分仓章程第二代，岑禾刚取回烧陶闸件，正要送往迎潮库；地图与手持、工位和票据都来自该局。不是 Two Hours One Life 原版画面。",
+    "origin": "独立复建实玩",
+    "sha256": "967c880d30153f18ab9206b3c26399196aad30fd9a87a79dbc7cfd9041ce7c07"
+  },
+  "widelands": {
+    "credit": "独立复建 A · 芦湾镇第 3 拍：两个出口并行",
+    "sha256": "3c13e74e2e796fe0e95e9e06c51c7d81b380f3583900e60a54e7c9f1bfc86876",
+    "file": "widelands-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-widelands-play.png",
+    "publishedCredit": "独立复建 A · 芦湾镇第 3 拍：两个出口并行"
+  },
+  "flightgear": {
+    "credit": "独立 A 版第三站合证实机：切窗时锁仍在但别窗不显示读数",
+    "sha256": "c5c6891eb96396b0f36cfbdfdfc6c02333d1a09ae6c56455dd489ba3ba0c8284",
+    "file": "flightgear-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-flightgear-play.png",
+    "publishedCredit": "独立 A 版第三站合证实机：切窗时锁仍在但别窗不显示读数"
+  },
+  "mindustry": {
+    "credit": "独立复建版 A：一号厂区联接网布局运行第8拍，生产机器已有真实产量和运输缓冲",
+    "sha256": "72d21fe622ff056a3893e353e12bb25ab74b0b97cc6472ca76a1e6f9e640eea0",
+    "file": "mindustry-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-mindustry-play.png",
+    "publishedCredit": "独立复建版 A：一号厂区联接网布局运行第8拍，生产机器已有真实产量和运输缓冲"
+  },
+  "openrct2": {
+    "credit": "独立复建版 B：独立 B 版第二座主题园区实际绕岩铺路，设施开始排队",
+    "sha256": "60d2965bce3f92387ae3d34ff63022cdb3f202065d6847d73317970e6f746311",
+    "file": "openrct2-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-openrct2-play.png",
+    "publishedCredit": "独立复建版 B：独立 B 版第二座主题园区实际绕岩铺路，设施开始排队"
+  },
+  "openttd": {
+    "file": "openttd-original.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-openttd-original.png",
+    "publishedCredit": "OpenTTD 14.1 原版运营实机，Saimmx 截图（CC0）；Moriarty 的 Korea and Japan 地图（CC BY 3.0）；OpenTTD／OpenGFX 画面按原文件页标注为 GPL-2.0-or-later。图像未改动，原版源码参考固定为 15.3。",
+    "origin": "原版实玩"
+  },
+  "brogue-ce": {
+    "file": "brogue-ce-original.jpg",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-brogue-ce-original.jpg",
+    "publishedCredit": "作者 Linux 图形瓦片模式实玩截帧",
+    "origin": "原版实玩"
+  },
+  "hyperrogue": {
+    "credit": "《回纹折图》真实游玩截图：纸图、方向门与实际轨迹。不是 HyperRogue 原作画面。",
+    "sha256": "c10b4e2dad38c24a18a66d0aed53d96d3f320a930d6c03e9286cbe797c180261",
+    "file": "hyperrogue-play.png",
+    "origin": "原版实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-hyperrogue-play.png",
+    "publishedCredit": "《回纹折图》真实游玩截图：纸图、方向门与实际轨迹。不是 HyperRogue 原作画面。"
+  },
+  "nethack": {
+    "credit": "独立 A 版真实第三室正在交接截图",
+    "sha256": "eb144391ba1c68b234a9ae277711b062576973a94391a2917c062df60230a8bf",
+    "file": "nethack-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-nethack-play.png",
+    "publishedCredit": "独立 A 版真实第三室正在交接截图"
+  },
+  "shattered-pixel-dungeon": {
+    "credit": "独立 A 版实际截图：种子21第三层图鉴开门等待转层",
+    "sha256": "5a8fae469feec19fbbdd98e40c0cb91161dd9dc75ddc1cef19eab169c218b70f",
+    "file": "shattered-pixel-dungeon-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-shattered-pixel-dungeon-play.png",
+    "publishedCredit": "独立 A 版实际截图：种子21第三层图鉴开门等待转层"
   },
   "dcss": {
     "credit": "独立复建版 A：空井：种子 11 首层从起点实按右方向，抵达 [4,3]；墙体、可见格、人物符号和工作栏皆来自真局。",
     "sha256": "2c387a1c1585012d2f7e9656ac957dbf9031c81ef57bc7002663ce743c4416a0",
     "file": "dcss-play.png",
-    "origin": "独立复建实玩"
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-dcss-play.png",
+    "publishedCredit": "独立复建版 A：空井：种子 11 首层从起点实按右方向，抵达 [4,3]；墙体、可见格、人物符号和工作栏皆来自真局。"
+  },
+  "daggerfall-unity": {
+    "credit": "独立 B 版第二章真实第一人称看向装订走廊的一刻",
+    "sha256": "d35eeba43ceb0116cc3a13bade04f95e2c7172c9a0dd7dfbc80e430c3e9fc0ea",
+    "file": "daggerfall-unity-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-daggerfall-unity-play.png",
+    "publishedCredit": "独立 B 版第二章真实第一人称看向装订走廊的一刻"
+  },
+  "arx-libertatis": {
+    "credit": "原创独立 A 第三室第一人称实机，门还关闭，手中有灯",
+    "sha256": "40bd2f7b714c0d3aeab44e90b41575fe232bc175a5a3c25aeb1c903fdb969309",
+    "file": "arx-libertatis-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-arx-libertatis-play.png",
+    "publishedCredit": "原创独立 A 第三室第一人称实机，门还关闭，手中有灯"
+  },
+  "doom": {
+    "credit": "独立复建版 B：雾塔信标：用原公开路线开启电源门后的真实第一人称视点，完全匹配冻结的开门视线和档案状态；无战斗。",
+    "sha256": "03d681f550900a5c648a7295e622ee0535acdb3a6f684267ddd6b391bd9651e4",
+    "file": "doom-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-doom-play.png",
+    "publishedCredit": "独立复建版 B：雾塔信标：用原公开路线开启电源门后的真实第一人称视点，完全匹配冻结的开门视线和档案状态；无战斗。"
+  },
+  "t-story": {
+    "file": "t-story-play.png",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-t-story-play.png",
+    "publishedCredit": "《三窗护芽》原创实际第三章露顶守息、传芽待判：三席各真落两次，公用氧量实测剩12/14。不是参考原作。",
+    "origin": "独立复建实玩",
+    "sha256": "12cf22062946247d66716ca131f86a0bfc257b3f4f68bbc5f9fc071825dea4b2"
+  },
+  "space-station-14": {
+    "credit": "《纸舱花簿》真实游戏画面：双稿路线锁齐后，对照纸盒分配",
+    "sha256": "0eb485ea0f2fe709d858ab53e17dfc9da4bad275e4c62065f61e3a76994e704e",
+    "file": "space-station-14-play.png",
+    "origin": "原版实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-space-station-14-play.png",
+    "publishedCredit": "《纸舱花簿》真实游戏画面：双稿路线锁齐后，对照纸盒分配"
+  },
+  "empty-epsilon": {
+    "credit": "原创独立 A 第三场实机，已交接的测绘和校准角色状态",
+    "sha256": "fa7f54ee2516ef30c549446d54324625afea728c1789ef8ab6bdfdd29b6ead0b",
+    "file": "empty-epsilon-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-empty-epsilon-play.png",
+    "publishedCredit": "原创独立 A 第三场实机，已交接的测绘和校准角色状态"
+  },
+  "openclonk": {
+    "credit": "独立复建版 A：协作第一工地，第8拍；完成修理、使用支撑、携带纸件尚未入库",
+    "sha256": "f06ad1424cdc3019f664be2469968bf384581e9cd891aa42e42f634af3603fbe",
+    "file": "openclonk-play.png",
+    "origin": "独立复建实玩",
+    "source": "https://binbin888-ai-app-blueprint-library.static.hf.space/site-cover-openclonk-play.png",
+    "publishedCredit": "独立复建版 A：协作第一工地，第8拍；完成修理、使用支撑、携带纸件尚未入库"
   }
 }

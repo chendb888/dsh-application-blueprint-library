@@ -11,7 +11,7 @@ window.__ModuleLoader__.load({
     const DISPLAY=MIRROR+'/catalogue-v1-display.json'
     const QUALITY=MIRROR+'/catalogue-v1-quality.json'
     const CACHE='dsh.application-blueprint-library.master.v5'
-    const PERIOD=300000, LIMIT=8*1024*1024, JSON_LIMIT=1024*1024, LIGHT_DEADLINE=2200
+    const PERIOD=300000, LIMIT=8*1024*1024, JSON_LIMIT=1024*1024, LIGHT_DEADLINE=10000
     const idOK=x=>/^[a-z0-9][a-z0-9-]{0,79}$/.test(x||'')
     const limitText=(s,n)=>String(s??'').trim().replace(/\s+/g,' ').slice(0,n)
     const mirror=path=>FEED+'#'+encodeURIComponent(path)
@@ -163,28 +163,18 @@ window.__ModuleLoader__.load({
       try {return parseQuality(raw,reference)} catch {return null}
     }
     function seed() {
-      const stock=parseHome(PACK.home)
-      for(const cache of [CACHE]){
-        try {
-          const entry=JSON.parse(localStorage.getItem(cache))
-          if(!entry||!Number.isFinite(entry.checked)||entry.checked<=0)continue
-          if(cache===CACHE&&entry.format==='display-v1') {
-            const catalog=parseDisplay(entry.raw)
-            let quality=null
-            // Older caches have only the display response. Never infer a score from those.
-            if(typeof entry.baseRaw==='string'){
-              try {
-                const reference=parseBase(entry.baseRaw)
-                parseDisplay(entry.raw,reference)
-                quality=optionalQuality(entry.qualityRaw,reference)
-              } catch {}
-            }
+      const reference=parseBase(PACK.base)
+      const stock={...parseDisplay(PACK.display,reference),quality:parseQuality(PACK.quality,reference)}
+      try {
+        const entry=JSON.parse(localStorage.getItem(CACHE))
+        if(entry?.format==='display-v1'&&Number.isFinite(entry.checked)&&entry.checked>0){
+          const cachedBase=parseBase(entry.baseRaw)
+          const catalog=parseDisplay(entry.raw,cachedBase)
+          const quality=optionalQuality(entry.qualityRaw,cachedBase)
+          if(catalog.total>stock.total&&quality)
             return {...catalog,quality,mode:'cache',checked:entry.checked}
-          }
-          if(entry.format==='html')
-            return {...parseHome(entry.encoded),mode:'cache',checked:entry.checked}
-        }catch{}
-      }
+        }
+      }catch{}
       return {...stock,mode:'stock',checked:0,encoded:PACK.home}
     }
     async function limitedText(response,limit) {
@@ -305,15 +295,11 @@ window.__ModuleLoader__.load({
         if(busy.current)return
         const controller=new AbortController()
         busy.current=controller;setPending(true)
-        const timeout=setTimeout(()=>controller.abort(),9000)
+        const timeout=setTimeout(()=>controller.abort(),15000)
         try {
-          let loaded
-          try {loaded=await compact(controller.signal)} catch {
-            if(controller.signal.aborted)return
-            const reply=await fetch(FEED+'?dshSync='+Date.now(),fetchOptions(controller.signal,'no-store'))
-            const encoded=inlineHome(await limitedText(reply,LIMIT))
-            loaded={catalog:parseHome(encoded),entry:{format:'html',encoded}}
-          }
+          // A legacy homepage fragment is not an authoritative catalogue.
+          // A failed compact read leaves the last verified catalogue intact.
+          const loaded=await compact(controller.signal)
           if(controller.signal.aborted)return
           const checked=Date.now()
           try{localStorage.setItem(CACHE,JSON.stringify({...loaded.entry,checked}))}catch{}
@@ -372,14 +358,14 @@ window.__ModuleLoader__.load({
         return h('article',{key:x.id,className:'card'},
           h(CardCover,{row:x,online:live}),
           x.credit&&h('p',{className:'credit'},link(mirror('/cover-sources.html#'+x.id),x.credit)),
-          h('h3',null,x.name),h(GameQuality,{score:state.quality?.get(x.id),cached:state.mode==='cache'||err}),...x.lines.map((s,i)=>h('p',{key:i,className:'muted'},s)),
+          h('h3',null,x.name),h(GameQuality,{score:state.quality?.get(x.id),cached:state.mode!=='online'}),...x.lines.map((s,i)=>h('p',{key:i,className:'muted'},s)),
           btn('查看图纸',()=>choose(x.id),{'aria-label':'查看图纸：'+x.name}))
       }
       return h('div',{className:'bl-sync',ref:scroll},h('style',null,css),
         h('div',{className:'shell'},
           row?h('div',null,
             btn('返回分类',()=>choose('')),h('h1',null,row.name),h('p',{className:'muted'},row.label+' · 已验证的整作图纸'),
-            h('section',{className:'panel'},h(CardCover,{row,online:live}),h(GameQuality,{score:state.quality?.get(row.id),cached:state.mode==='cache'||err}),...row.lines.map((s,i)=>h('p',{key:i},s)),
+            h('section',{className:'panel'},h(CardCover,{row,online:live}),h(GameQuality,{score:state.quality?.get(row.id),cached:state.mode!=='online'}),...row.lines.map((s,i)=>h('p',{key:i},s)),
               row.credit&&h('p',null,link(mirror('/cover-sources.html#'+row.id),row.credit))),
             h('div',{className:'row'},
               action(MIRROR+'/standard-portal.html#game/'+row.id,'查看 v1.1 标准图纸'),
@@ -398,7 +384,7 @@ window.__ModuleLoader__.load({
                 h('textarea',{readOnly:true,rows:5,'aria-label':'经核对的导入指令',style:{width:'100%',marginTop:8},value:handoff.instruction})):null,
               h('p',{className:'muted'},'导入后的任务默认待人工确认。任务读取范围与模型需要读的图纸资料分开；网页更新不会静默改变已导入的版本。')
             )):
-          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块 · 插件 0.3.5'),h('h1',null,'应用开发图纸库'),
+          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块 · 插件 0.3.8'),h('h1',null,'应用开发图纸库'),
             h('p',{className:'muted'},'一个游戏，一张完整图纸。网站发布后自动刷新目录，不用再导入 JSON。'),
             h('div',{className:'stats'},
               h('div',{className:'stat'},'已正式收录游戏',h('strong',null,state.total+' 款')),
