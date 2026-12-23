@@ -1,6 +1,6 @@
 {
   "name": "dsh-application-blueprint-library",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "type": "module",
   "description": "Application Blueprint Library · 应用图纸库 — Sync reproducible game blueprints to DSH; AI reads rules, source pointers and acceptance docs per task. | 把可复验的游戏图纸同步到 DSH，按任务读取源码定位、规则与验收资料。",
   "meta": {

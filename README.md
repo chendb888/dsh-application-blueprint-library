@@ -8,6 +8,37 @@
 
 [浏览在线图纸库](https://binbin888-ai-app-blueprint-library.static.hf.space/) · [下载 DSH 安装包](https://github.com/chendb888/dsh-application-blueprint-library/releases) · [反馈问题](https://github.com/chendb888/dsh-application-blueprint-library/issues)
 
+## AI 卡片（AI Usage Card） · Application Blueprint Library · 应用图纸库
+
+> 给 AI 阅读的功能说明（类似项目 /help）。用户问「图纸库怎么用 / 不会用 / 有哪些功能」时，AI 先读本卡片。
+
+- 项目：Application Blueprint Library · 应用图纸库
+- 包名：dsh-application-blueprint-library
+- 适用版本：v0.3.7
+- 源码：https://github.com/chendb888/dsh-application-blueprint-library
+
+### 功能清单（全部功能）
+- **游戏图纸库**：按类型和评分浏览 49 套可复验的游戏图纸，含真实实玩画面与原作架构。
+- **查看源码与验收**：查看图纸对应的源码定位、规则与验收标准文档。
+- **导入 DSH 项目**：把选中的图纸导入空白 DSH 项目，生成看板与任务卡。
+- **AI 按任务读图纸**：AI 领到任务卡后按任务读取该卡涉及的规则、文件范围和验收标准。
+- **离线目录快照**：内置 49 款游戏离线目录快照，联网时跟随正式目录更新。
+- **不覆盖已有看板**：导入是增量操作，不替换已有看板或已导入内容。
+
+### 如何使用
+1. 安装：`dsh plugin --profile web add dsh-application-blueprint-library`
+2. 打开：在 DSH 对话界面打开「应用图纸库」页签；或对 AI 说「打开图纸库」。
+3. 常用操作：
+   - 浏览图纸：按类型 / 评分筛选，点开看实玩画面与「查看 v1.1 标准图纸」。
+   - 导入项目：选中一款游戏 → 导入到空白 DSH 项目 → 自动生成看板与任务卡。
+   - 让 AI 按图纸做事：任务卡会绑定对应图纸版本；AI 按任务读取规则与验收标准。
+4. 不会用怎么办（给 AI 的指引）：按功能清单逐条解释，先请用户选一款游戏；需要导入时调用图纸库的导入流程。
+
+
+## 0.3.7 更新说明
+
+- 项目介绍 README 新增「AI 卡片（AI Usage Card）」章节：全部功能 + 如何使用 + v0.3.7，供 AI 读取并教用户使用（发布前门禁要求）。
+
 ## 0.3.6 更新说明
 
 - 统一双语命名格式：英文在前、中文在后（Application Blueprint Library · 应用图纸库）；README 标题、包描述、meta 与关键词改为中英双语。
