@@ -33,6 +33,13 @@ ids={r['id'] for r in rows}
 assert b['revision']==d['revision']==q['revision']==engines['revision']==catalog['sourceRevision']
 assert b['entries']==d['entries'] and {x['id'] for x in b['entries']}==ids==set(q['entries'])==set(engines['entries'])
 pack={'home':b64(homepage),'covers':covers,'base':base_data,'display':display,'quality':quality}
+skilldoc=json.loads((root/'gamedev-skills'/'catalog.json').read_text(encoding='utf8'))
+assert skilldoc['schema']=='dsh-gamedev-skills-v1'
+skill_rows=[{'name':s['name'],'path':s['path'],'description':s['description'],'group':s['group']} for s in skilldoc['skills']]
+assert len(skill_rows)==83 and len({s['name'] for s in skill_rows})==83
+assert sum(1 for s in skill_rows if s['group']=='Router')==1
+pack['skills']=skill_rows
+pack['skillsMeta']=skilldoc['source']
 base=(root/'client-template.js').read_text()
 assert base.count('/* BUNDLED_SNAPSHOT */')==1
 (root/'client.js').write_text(base.replace('/* BUNDLED_SNAPSHOT */',json.dumps(pack,separators=(',',':'))))

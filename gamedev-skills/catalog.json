@@ -1,0 +1,513 @@
+{
+ "schema": "dsh-gamedev-skills-v1",
+ "source": {
+  "repo": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+  "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
+  "release": "3.1.0",
+  "license": "Apache-2.0",
+  "author": "Abhishek Barali and the awesome-gamedev-agent-skills contributors",
+  "browse": "https://gamedev-skills.github.io/awesome-gamedev-agent-skills/",
+  "note": "Bundled snapshot of awesome-gamedev-agent-skills for DSH blueprint-library plugin."
+ },
+ "count": 83,
+ "skills": [
+  {
+   "name": "router",
+   "path": "router",
+   "description": "Routes any game-development request to the right skills: detects the engine (Godot, Unity, Unreal, Ebitengine, Bevy, Phaser, PixiJS, three.js, Defold, LÖVE, pygame, Roblox) and the task, then reads the chosen skill. Use for making a game, or when unsure which gamedev skill fits a gameplay, art, UI, audio, AI, genre or shipping task.",
+   "group": "Router"
+  },
+  {
+   "name": "godot-gdscript",
+   "path": "skills/godot/godot-gdscript",
+   "description": "GDScript 2.0: static typing, `@export`/`@onready`, `await`, porting 3.x code",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-nodes-scenes",
+   "path": "skills/godot/godot-nodes-scenes",
+   "description": "Scene tree, instancing, autoloads, checker for broken `res://` paths and uids",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-signals-groups",
+   "path": "skills/godot/godot-signals-groups",
+   "description": "Typed signals, `connect()` with Callables, event buses, groups",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-2d-movement",
+   "path": "skills/godot/godot-2d-movement",
+   "description": "`CharacterBody2D` platformer and top-down movement, slopes, one-way platforms, headless landing test",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-tilemap",
+   "path": "skills/godot/godot-tilemap",
+   "description": "`TileMapLayer`/`TileSet`: atlases, data layers, terrain autotiling, runtime `set_cell`",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-physics",
+   "path": "skills/godot/godot-physics",
+   "description": "Body and Area types (2D+3D), collision layers/masks, raycasts, Jolt",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-ui-control",
+   "path": "skills/godot/godot-ui-control",
+   "description": "`Control` nodes: anchors, containers, themes, focus, headless layout check",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-animation",
+   "path": "skills/godot/godot-animation",
+   "description": "`AnimationPlayer`, `AnimationTree` state machines, `AnimatedSprite2D`, `Tween`",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-shaders",
+   "path": "skills/godot/godot-shaders",
+   "description": "Godot shading language: `canvas_item`, `spatial` and particle shaders, headless compile check",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-3d-essentials",
+   "path": "skills/godot/godot-3d-essentials",
+   "description": "3D cameras, lights, `WorldEnvironment`, materials, `GridMap`, headless scene check",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-resources",
+   "path": "skills/godot/godot-resources",
+   "description": "Custom `Resource` data, `.tres`, shared vs `duplicate_deep()`, threaded loading",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-audio",
+   "path": "skills/godot/godot-audio",
+   "description": "`AudioStreamPlayer` 2D/3D, buses, volume, looping, playback position for beat sync",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-multiplayer",
+   "path": "skills/godot/godot-multiplayer",
+   "description": "ENet, `@rpc`, `MultiplayerSpawner`/`MultiplayerSynchronizer`, two-instance headless test",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-export",
+   "path": "skills/godot/godot-export",
+   "description": "Export templates and presets, command-line export, web COOP/COEP headers",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-csharp",
+   "path": "skills/godot/godot-csharp",
+   "description": "C#/.NET in Godot: partial classes, `[Export]`/`[Signal]`, signals as events, GDScript interop",
+   "group": "Godot"
+  },
+  {
+   "name": "godot-gdscript-headless-testing",
+   "path": "skills/godot/godot-gdscript-headless-testing",
+   "description": "GDScript tests with `godot --headless`, non-zero exit on failure, CI jobs",
+   "group": "Godot"
+  },
+  {
+   "name": "unity-csharp-scripting",
+   "path": "skills/unity/unity-csharp-scripting",
+   "description": "`MonoBehaviour` lifecycle, serialization, `.meta`/GUID discipline, command-line compile and test checks",
+   "group": "Unity"
+  },
+  {
+   "name": "unity-input-system",
+   "path": "skills/unity/unity-input-system",
+   "description": "Input System: `.inputactions`, action maps, `PlayerInput`, control schemes",
+   "group": "Unity"
+  },
+  {
+   "name": "unity-physics",
+   "path": "skills/unity/unity-physics",
+   "description": "3D and 2D physics: Rigidbody and Rigidbody2D, collisions, layers, raycasts, joints",
+   "group": "Unity"
+  },
+  {
+   "name": "unity-animation",
+   "path": "skills/unity/unity-animation",
+   "description": "Animator: states and transitions, blend trees, Avatar Masks, root motion, humanoid IK",
+   "group": "Unity"
+  },
+  {
+   "name": "unity-scriptableobjects",
+   "path": "skills/unity/unity-scriptableobjects",
+   "description": "`ScriptableObject` config assets, shared runtime variables, event channels",
+   "group": "Unity"
+  },
+  {
+   "name": "unity-tilemap-2d",
+   "path": "skills/unity/unity-tilemap-2d",
+   "description": "Tile Palette, Tilemap Collider 2D with a Composite Collider, Rule Tiles, runtime `SetTile`",
+   "group": "Unity"
+  },
+  {
+   "name": "unity-navmesh",
+   "path": "skills/unity/unity-navmesh",
+   "description": "AI Navigation: `NavMeshSurface` baking, `NavMeshAgent`, `NavMeshLink`, runtime rebakes",
+   "group": "Unity"
+  },
+  {
+   "name": "unity-build-pipeline",
+   "path": "skills/unity/unity-build-pipeline",
+   "description": "Build and player settings, IL2CPP vs Mono, code stripping, scripted and CI builds, Addressables",
+   "group": "Unity"
+  },
+  {
+   "name": "unity-build-size",
+   "path": "skills/unity/unity-build-size",
+   "description": "Build Report triage, uncompressed glTF/GLB textures, texture/audio import budgets, per-platform size levers (Web, Android, iOS, desktop, Steam)",
+   "group": "Unity"
+  },
+  {
+   "name": "unreal-blueprints",
+   "path": "skills/unreal/unreal-blueprints",
+   "description": "Blueprint Classes vs the Level Blueprint, Event Graph, Cast, Interfaces, Event Dispatchers",
+   "group": "Unreal"
+  },
+  {
+   "name": "unreal-cpp-gameplay",
+   "path": "skills/unreal/unreal-cpp-gameplay",
+   "description": "C++ reflection (`UCLASS`/`UPROPERTY`), Gameplay Framework, GC-safe pointers, command-line builds",
+   "group": "Unreal"
+  },
+  {
+   "name": "unreal-enhanced-input",
+   "path": "skills/unreal/unreal-enhanced-input",
+   "description": "Input Actions, Mapping Contexts, `ETriggerEvent` bindings, remappable keys",
+   "group": "Unreal"
+  },
+  {
+   "name": "unreal-behavior-trees",
+   "path": "skills/unreal/unreal-behavior-trees",
+   "description": "Behavior Trees, Blackboards, EQS and StateTree: Observer Aborts, C++ `BTTask` nodes",
+   "group": "Unreal"
+  },
+  {
+   "name": "unreal-niagara",
+   "path": "skills/unreal/unreal-niagara",
+   "description": "Niagara systems, emitters, User parameters, spawning, bounds, GPU vs CPU sim",
+   "group": "Unreal"
+  },
+  {
+   "name": "unreal-packaging",
+   "path": "skills/unreal/unreal-packaging",
+   "description": "Shipping builds, cooking, pak/IoStore, `RunUAT BuildCookRun`, reading UAT and cook logs",
+   "group": "Unreal"
+  },
+  {
+   "name": "ebitengine-game",
+   "path": "skills/ebitengine/ebitengine-game",
+   "description": "Go 2D games: play-and-retry loop, input, pixel-art scaling, text, audio, tests, desktop, WASM and mobile builds",
+   "group": "Ebitengine"
+  },
+  {
+   "name": "web-game-playtest",
+   "path": "skills/web-engines/web-game-playtest",
+   "description": "Play a browser game with real inputs, assert results and capture screenshots on desktop and touch",
+   "group": "Web engines"
+  },
+  {
+   "name": "phaser-core",
+   "path": "skills/web-engines/phaser-core",
+   "description": "Phaser 4.3 (and pinned 3.90): Game config, Scene lifecycle, loader, Phaser 3 to 4 migration",
+   "group": "Web engines"
+  },
+  {
+   "name": "phaser-arcade-physics",
+   "path": "skills/web-engines/phaser-arcade-physics",
+   "description": "Arcade Physics: bodies, velocity, gravity, colliders vs overlaps, groups, bullet pools",
+   "group": "Web engines"
+  },
+  {
+   "name": "pixijs-rendering",
+   "path": "skills/web-engines/pixijs-rendering",
+   "description": "PixiJS 8.23 for games: async init, `Assets`, `Container`/`Sprite` scene graph, pointer drag, v7 to v8",
+   "group": "Web engines"
+  },
+  {
+   "name": "threejs-scene-setup",
+   "path": "skills/web-engines/threejs-scene-setup",
+   "description": "three.js r188 scene, camera, renderer, `setAnimationLoop`, resize, `OrbitControls`, `WebGPURenderer`",
+   "group": "Web engines"
+  },
+  {
+   "name": "threejs-gltf-loading",
+   "path": "skills/web-engines/threejs-gltf-loading",
+   "description": "glTF/GLB loading with DRACO, Meshopt and KTX2, `AnimationMixer` cross-fades, `SkeletonUtils` clones",
+   "group": "Web engines"
+  },
+  {
+   "name": "threejs-materials-lighting",
+   "path": "skills/web-engines/threejs-materials-lighting",
+   "description": "Standard, physical and unlit materials, lights, shadows, HDR environments, tone mapping",
+   "group": "Web engines"
+  },
+  {
+   "name": "bevy-ecs",
+   "path": "skills/other-engines/bevy-ecs",
+   "description": "Bevy ECS: components, `Query`/`Commands` systems, schedules, States, observers, headless tests (Bevy 0.20)",
+   "group": "Other engines"
+  },
+  {
+   "name": "pygame-core",
+   "path": "skills/other-engines/pygame-core",
+   "description": "pygame-ce event-update-draw loop, delta time, `Surface`/`Rect`, sprite groups, headless tests (pygame-ce 2.5.8)",
+   "group": "Other engines"
+  },
+  {
+   "name": "love2d-core",
+   "path": "skills/other-engines/love2d-core",
+   "description": "LÖVE callbacks, `conf.lua`, fixed steps, crisp pixel-art scaling, `love.filesystem` saves (LÖVE 11.5)",
+   "group": "Other engines"
+  },
+  {
+   "name": "defold-core",
+   "path": "skills/other-engines/defold-core",
+   "description": "Defold collections, game objects, input focus, `msg.post`, factories, collection proxies, Bob builds (Defold 1.14.2)",
+   "group": "Other engines"
+  },
+  {
+   "name": "roblox-luau",
+   "path": "skills/other-engines/roblox-luau",
+   "description": "Luau services, Instances, Script vs LocalScript vs ModuleScript, `task` library, typed Luau, selene and luau-lsp checks",
+   "group": "Other engines"
+  },
+  {
+   "name": "roblox-datastores",
+   "path": "skills/other-engines/roblox-datastores",
+   "description": "`DataStoreService`: load on join, save on leave and `BindToClose`, `UpdateAsync`, session locking, ordered leaderboards",
+   "group": "Other engines"
+  },
+  {
+   "name": "roblox-ui",
+   "path": "skills/other-engines/roblox-ui",
+   "description": "`ScreenGui`/`PlayerGui`, `UDim2` scaling, layouts, safe areas, StyleSheet, gamepad selection, touch controls",
+   "group": "Other engines"
+  },
+  {
+   "name": "roblox-networking",
+   "path": "skills/other-engines/roblox-networking",
+   "description": "Remote contracts, server authority, rate limits, hit validation, replication",
+   "group": "Other engines"
+  },
+  {
+   "name": "roblox-characters",
+   "path": "skills/other-engines/roblox-characters",
+   "description": "`CharacterAdded` lifecycle, `Humanoid`, R6/R15/custom rigs, respawn, Tools",
+   "group": "Other engines"
+  },
+  {
+   "name": "roblox-physics",
+   "path": "skills/other-engines/roblox-physics",
+   "description": "Assemblies, constraints, collision groups, `Raycast`/`Shapecast`, network ownership",
+   "group": "Other engines"
+  },
+  {
+   "name": "roblox-studio-workflow",
+   "path": "skills/other-engines/roblox-studio-workflow",
+   "description": "Safe edits to an existing place or Rojo project, proven with the right test mode or Studio MCP",
+   "group": "Other engines"
+  },
+  {
+   "name": "roblox-simulator-economy",
+   "path": "skills/other-engines/roblox-simulator-economy",
+   "description": "Simulator/tycoon/idle economy: cost curves, income per second, rebirth pacing, big numbers, paid-egg odds (Lune 0.11.2 calculator)",
+   "group": "Other engines"
+  },
+  {
+   "name": "create-game-assets",
+   "path": "skills/disciplines/create-game-assets",
+   "description": "Consistent game art: style guides, sprites, pixel art, tilesets, icons, textures, QA and licence records",
+   "group": "Disciplines"
+  },
+  {
+   "name": "game-visuals",
+   "path": "skills/disciplines/game-visuals",
+   "description": "Plain-language art direction turned into lighting, reflections, particles and effects that suit the device",
+   "group": "Disciplines"
+  },
+  {
+   "name": "game-ai",
+   "path": "skills/disciplines/game-ai",
+   "description": "Enemy and NPC AI: choosing FSM, BT, utility or GOAP; perception, steering, A* pathfinding",
+   "group": "Disciplines"
+  },
+  {
+   "name": "ai-behavior-trees-utility-ai",
+   "path": "skills/disciplines/ai-behavior-trees-utility-ai",
+   "description": "Engine-neutral behavior tree and utility AI code: Blackboard, reactive composites, decorators, response curves",
+   "group": "Disciplines"
+  },
+  {
+   "name": "procedural-gen",
+   "path": "skills/disciplines/procedural-gen",
+   "description": "Seeded RNG, dungeon layouts, wave function collapse, noise terrain, loot tables",
+   "group": "Disciplines"
+  },
+  {
+   "name": "dialogue-systems",
+   "path": "skills/disciplines/dialogue-systems",
+   "description": "Branching dialogue with Ink, Yarn Spinner or a JSON graph: choices, conditions, variables, localization IDs",
+   "group": "Disciplines"
+  },
+  {
+   "name": "save-systems",
+   "path": "skills/disciplines/save-systems",
+   "description": "What to serialize, slots and autosave, atomic writes, versioned migration",
+   "group": "Disciplines"
+  },
+  {
+   "name": "audio-design",
+   "path": "skills/disciplines/audio-design",
+   "description": "Bus layout, decibel volume sliders, loudness, ducking, adaptive music, SFX variation",
+   "group": "Disciplines"
+  },
+  {
+   "name": "shader-programming",
+   "path": "skills/disciplines/shader-programming",
+   "description": "How effects work (dissolve, outline, fresnel rim, post) in GLSL with HLSL equivalents",
+   "group": "Disciplines"
+  },
+  {
+   "name": "physics-tuning",
+   "path": "skills/disciplines/physics-tuning",
+   "description": "Fixed timestep and interpolation, CCD against tunnelling, damping, solver iterations, layer matrices",
+   "group": "Disciplines"
+  },
+  {
+   "name": "level-design",
+   "path": "skills/disciplines/level-design",
+   "description": "Player metrics, key and ability gating with a soft-lock check, blockouts, pacing",
+   "group": "Disciplines"
+  },
+  {
+   "name": "input-systems",
+   "path": "skills/disciplines/input-systems",
+   "description": "Named actions, stick deadzones, buffered presses, rebinding with conflict checks",
+   "group": "Disciplines"
+  },
+  {
+   "name": "game-feel",
+   "path": "skills/disciplines/game-feel",
+   "description": "Juice: trauma-based screen shake, hit-stop, eased tweens, squash & stretch, knockback",
+   "group": "Disciplines"
+  },
+  {
+   "name": "game-ui-ux",
+   "path": "skills/disciplines/game-ui-ux",
+   "description": "HUD and menu rules: anchors, scaling, safe areas, gamepad focus, event-driven HUDs, accessibility minimums",
+   "group": "Disciplines"
+  },
+  {
+   "name": "camera-systems",
+   "path": "skills/disciplines/camera-systems",
+   "description": "2D follow with deadzone and look-ahead, third-person orbit, first-person look, split-screen",
+   "group": "Disciplines"
+  },
+  {
+   "name": "performance-optimization",
+   "path": "skills/disciplines/performance-optimization",
+   "description": "Measure first: CPU- vs GPU-bound, then the biggest fix (draw calls, pooling, GC spikes)",
+   "group": "Disciplines"
+  },
+  {
+   "name": "platformer",
+   "path": "skills/genres/platformer",
+   "description": "Jump feel (coyote time, jump buffer, variable height, fall gravity), wall jumps, hazards, checkpoints, jump calculator",
+   "group": "Genres"
+  },
+  {
+   "name": "roguelike",
+   "path": "skills/genres/roguelike",
+   "description": "Run structure, permadeath, meta-progression, seeded and daily runs, turn order, field of view",
+   "group": "Genres"
+  },
+  {
+   "name": "rpg",
+   "path": "skills/genres/rpg",
+   "description": "Stats with a modifier stack, XP curves, damage formulas, items and equipment, quests",
+   "group": "Genres"
+  },
+  {
+   "name": "fps-shooter",
+   "path": "skills/genres/fps-shooter",
+   "description": "Hitscan vs projectiles, time-to-kill, damage falloff, recoil, ADS sensitivity, lag-compensated hits",
+   "group": "Genres"
+  },
+  {
+   "name": "tower-defense",
+   "path": "skills/genres/tower-defense",
+   "description": "Lane and maze pathing, wave pacing, targeting, armoured and flying counters, gold economy, wave-curve checker",
+   "group": "Genres"
+  },
+  {
+   "name": "card-game",
+   "path": "skills/genres/card-game",
+   "description": "Cards as data with one effect interpreter, deck zones, trigger stack, seeded shuffles, roguelike deckbuilders",
+   "group": "Genres"
+  },
+  {
+   "name": "visual-novel",
+   "path": "skills/genres/visual-novel",
+   "description": "Routes and endings, save-anywhere, backlog, skip-read-only, typewriter text (Ren'Py or any engine)",
+   "group": "Genres"
+  },
+  {
+   "name": "survival-crafting",
+   "path": "skills/genres/survival-crafting",
+   "description": "Gathering, recipes and tech trees, carry weight, spoilage, needs, base building",
+   "group": "Genres"
+  },
+  {
+   "name": "puzzle",
+   "path": "skills/genres/puzzle",
+   "description": "Match-3 cascades, Sokoban, unique-solution grids, exact undo, solver-checked levels",
+   "group": "Genres"
+  },
+  {
+   "name": "game-loop",
+   "path": "skills/workflows/game-loop",
+   "description": "Turn an idea into a playable game, test and refine it, then replay the finished build. Can resume after a break.",
+   "group": "Workflows"
+  },
+  {
+   "name": "game-jam",
+   "path": "skills/workflows/game-jam",
+   "description": "Read the jam rules, scope to the clock, keep a cut list, check the build before submitting",
+   "group": "Workflows"
+  },
+  {
+   "name": "prototype-fast",
+   "path": "skills/workflows/prototype-fast",
+   "description": "Test a mechanic, decide what to keep, or scope a pitch slice",
+   "group": "Workflows"
+  },
+  {
+   "name": "steam-publish",
+   "path": "skills/workflows/steam-publish",
+   "description": "SteamPipe: depots, `app_build` scripts, `steamcmd` uploads, beta branches, SetLive, store review",
+   "group": "Workflows"
+  },
+  {
+   "name": "itch-publish",
+   "path": "skills/workflows/itch-publish",
+   "description": "`butler push` to channels, platform tags, HTML5 builds, `--userversion`, CI uploads",
+   "group": "Workflows"
+  },
+  {
+   "name": "game-docs",
+   "path": "skills/workflows/game-docs",
+   "description": "One-page GDD with a feature index and short per-feature notes, kept in sync with the code",
+   "group": "Workflows"
+  }
+ ]
+}

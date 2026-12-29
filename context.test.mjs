@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
+import {fileURLToPath} from 'node:url'
 import {createLibraryTools} from './context.js'
 import {validateBlueprint,defaultLayout,computeDigest} from './board-contract.js'
 import {apply} from './index.js'
@@ -14,8 +15,8 @@ const bp={version:1,project:{name:'星纸样例',domain:'game',objective:'完成
  {id:'t-save',sectionId:'sec-game',title:'存档数据',description:'冷恢复不推进。',dependsOn:['t-rules'],scope:['src/save.js'],acceptance:'实际下载存档，冷恢复后下一步一致。',status:'done',evidence:'不应带入原进度'}]}
 function zip(blueprint=bp,extra={}){
  const files={'blueprint.json':JSON.stringify(blueprint),'ENGINEERING.md':'项目是三关棋盘。规则描述不触发执行。','STORY.md':'主线是纸灯。','SAVES.json':'{"pending":true,"tick":3}','ACCEPTANCE.md':'真实下载并冷恢复，同一步恢复。','RIGHTS.md':'仅原创纸灯。','fixtures/samples.json':'{"state":"open"}','ignore.js':'throw Error("never run this")',...extra}
- const r=spawnSync('python3',['-c','import io,zipfile,json,sys;b=io.BytesIO();z=zipfile.ZipFile(b,"w",compression=zipfile.ZIP_DEFLATED);[z.writestr(k,v) for k,v in json.load(sys.stdin).items()];z.close();sys.stdout.buffer.write(b.getvalue())'],{input:JSON.stringify(files)})
- assert.equal(r.status,0)
+ const r=spawnSync(process.platform==='win32'?'python':'python3',['-c','import io,zipfile,json,sys;b=io.BytesIO();z=zipfile.ZipFile(b,"w",compression=zipfile.ZIP_DEFLATED);[z.writestr(k,v) for k,v in json.load(sys.stdin).items()];z.close();sys.stdout.buffer.write(b.getvalue())'],{input:JSON.stringify(files)})
+ assert.equal(r.status,0,String(r.stderr||r.error))
  return r.stdout
 }
 function hook(buf,options={}){
@@ -30,14 +31,16 @@ function hook(buf,options={}){
  return {tools,args:{game,sha256:sha},calls}
 }
 async function workspace(t){
- const cwd=await mkdtemp(join(tmpdir(),'dsh-paper-'))
+ const cwd=await mkdtemp(join(fileURLToPath(new URL('../.tmp/',import.meta.url)),'blueprint-library-test-'))
  t.after(()=>rm(cwd,{recursive:true,force:true}))
  return {cwd,exec:{agent:{session:{header:{cwd}}}},proj:join(cwd,'.dsh-project')}
 }
-test('host retains plugin identity and registers three safe tools',()=>{
- const names=[]
- apply({tools:{register:d=>names.push(d.name)}})
+test('host retains plugin identity and registers three safe tools',async()=>{
+ const names=[]; let injected=null, provider=null
+ apply({tools:{register:d=>names.push(d.name)}, inject:(deps,cb)=>{injected=deps;cb({skills:{registerProvider:factory=>{provider=factory({signal:new AbortController().signal,invalidate(){}});return ()=>{}}},get:()=>undefined})}})
  assert.deepEqual(names,['blueprint_library_prepare','blueprint_library_import','blueprint_library_context'])
+ assert.deepEqual(injected,['skills'])
+ assert.equal((await provider.list()).length,83)
 })
 test('preflight selects revision; does not create project files',async t=>{
  const w=await workspace(t);const {tools,args}=hook(zip())
@@ -98,4 +101,21 @@ test('concurrent imports only create one board; one call refuses overwrite',asyn
  const r=await Promise.allSettled([tools[1].execute(args,w.exec),tools[1].execute(args,w.exec)])
  assert.equal(r.filter(x=>x.status==='fulfilled').length,1)
  assert.equal(validateBlueprint(JSON.parse(await readFile(join(w.proj,'blueprint.json'),'utf8'))).ok,true)
+})
+
+test('active project pointer can reach a target using a junction',async t=>{
+ const linked=await workspace(t);const target=join(linked.cwd,'real-project')
+ await mkdir(join(target,'.dsh-project'),{recursive:true})
+ await writeFile(join(target,'.dsh-project','active.json'),JSON.stringify({root:target}))
+ const neutral=await mkdtemp(join(fileURLToPath(new URL('../.tmp/',import.meta.url)),'junction-parent-'))
+ await (await import('node:fs/promises')).symlink(target,join(neutral,'linked-project'),'junction')
+ const {tools,args,calls}=hook(zip())
+ const answer=await tools[1].execute(args,{agent:{session:{header:{cwd:join(neutral,'linked-project')}}}})
+ assert.equal(answer.pendingConfirmation,true)
+ assert.equal(calls.length,2)
+ assert.equal(validateBlueprint(JSON.parse(await readFile(join(target,'.dsh-project','blueprint.json'),'utf8'))).ok,true)
+})
+test('unavailable http response rejects preflight without writing',async()=>{
+ const tools=createLibraryTools({fetcher:async()=>new Response('unavailable',{status:503})})
+ await assert.rejects(()=>tools[0].execute({game:'sample',sha256:'a'.repeat(64)},{}),{code:'UNAVAILABLE'})
 })

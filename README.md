@@ -14,7 +14,7 @@
 
 - 项目：Application Blueprint Library · 应用图纸库
 - 包名：dsh-application-blueprint-library
-- 适用版本：v0.3.8
+- 适用版本：v0.3.9
 - 源码：https://github.com/chendb888/dsh-application-blueprint-library
 
 ### 功能清单（全部功能）
@@ -24,16 +24,26 @@
 - **AI 按任务读图纸**：AI 领到任务卡后按任务读取该卡涉及的规则、文件范围和验收标准。
 - **离线目录快照**：内置 77 款游戏离线目录快照，联网时跟随正式目录更新。
 - **不覆盖已有看板**：导入是增量操作，不替换已有看板或已导入内容。
+- **游戏开发技能（新）**：随插件内置 82 个游戏开发 Skill + 路由器（awesome-gamedev-agent-skills，Apache-2.0）。安装后在会话技能目录中可见，做游戏时 AI 用原生 `skill` 工具按名加载（如 `router`、`godot-gdscript`、`game-loop`、`platformer`），资源目录随插件附带。
+- **技能面板（新）**：插件「图纸库」页签的默认页顶部直接显示「游戏开发技能库 · 82 个 Skill + 路由器」入口；切到「游戏开发技能」可浏览全部 82 个技能（9 类分组、可搜索、每项附 SKILL.md 链接），router 单独展示。无需单独安装。
 
 ### 如何使用
 1. 安装：`dsh plugin --profile web add dsh-application-blueprint-library`
-2. 打开：在 DSH 对话界面打开「应用图纸库」页签；或对 AI 说「打开图纸库」。
+2. 打开：在 DSH 对话界面打开「图纸库」页签；或对 AI 说「打开图纸库」。
 3. 常用操作：
    - 浏览图纸：按类型 / 评分筛选，点开看实玩画面与「查看 v1.1 标准图纸」。
    - 导入项目：选中一款游戏 → 导入到空白 DSH 项目 → 自动生成看板与任务卡。
    - 让 AI 按图纸做事：任务卡会绑定对应图纸版本；AI 按任务读取规则与验收标准。
 4. 不会用怎么办（给 AI 的指引）：按功能清单逐条解释，先请用户选一款游戏；需要导入时调用图纸库的导入流程。
 
+
+## 0.3.9 更新说明
+
+- 新增：随插件内置 82 个游戏开发 Agent Skills（awesome-gamedev-agent-skills @ 07bce98d，Apache-2.0）。插件在加载时通过 DSH 的 `skills` 服务注册一个技能提供方：82 个技能 + `router` 出现在会话技能目录中，AI 做游戏时可用 `skill` 工具直接加载（如 `godot-gdscript`、`game-loop`、`platformer`）。
+- 技能资源（references / scripts / assets）随插件 `gamedev-skills/` 一起打包；`gamedev-skills.js` 以 `dsh-application-blueprint-library:gamedev` 作为提供者名注册并按名加载技能。
+- 在线目录为 79 款标准图纸；插件内置离线快照仍为旧版 77 款（联网时跟随正式目录）。
+- 插件面板新增「游戏开发技能」视图：默认页顶部有醒目入口（82 个 Skill + 路由器），技能按引擎 / 学科 / 类型 / 工作流分组、可搜索，每项可打开上游 SKILL.md；面板明确说明这些技能随插件自动注册、无需单独安装。
+- client/插件显示版本号同步为 0.3.9。
 
 ## 0.3.8 更新说明
 
@@ -99,4 +109,3 @@ npm test
 ## 版权和复现范围
 
 原作源码、截图、字体、音画和品牌许可分别看，不因某项开源就推定其他内容可商用。原作工程作参考，本站的原创示例不是原作的完整移植。不把本仓库的「公开、可克隆」当作额外的商业再分发授权，也不承诺任意 AI 一次就能复刻任意游戏。
-

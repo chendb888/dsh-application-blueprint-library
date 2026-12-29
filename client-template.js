@@ -257,6 +257,13 @@ window.__ModuleLoader__.load({
     .bl-sync .quality dd{margin:0;font-variant-numeric:tabular-nums}
     .bl-sync input[type=search]{width:100%;min-width:0}
     .bl-sync section{margin-block:1.15rem}
+    .bl-sync .skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.7rem 0 1.2rem}
+    .bl-sync .skill{background:var(--dsw-alias-bg-layer-1,#1b323b);border:1px solid #3d5d66;border-radius:.55rem;padding:.6rem .72rem;min-width:0}
+    .bl-sync .skill p{margin:.35rem 0 0;font-size:.92rem;line-height:1.45}
+    .bl-sync .skill-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem}
+    .bl-sync .skill-head code{font-size:1rem;color:#a2eed1;overflow-wrap:anywhere}
+    .bl-sync .skill-head a{font-size:.8rem}
+    @media(max-width:830px){.bl-sync .skill-grid{grid-template-columns:1fr}}
     @media(max-width:830px){.bl-sync .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:500px){.bl-sync .grid{grid-template-columns:1fr}}
     `
@@ -264,6 +271,10 @@ window.__ModuleLoader__.load({
     const link=(url,label,extra={})=>h('a',{href:url,target:'_blank',rel:'noopener noreferrer',referrerPolicy:'no-referrer',...extra},label)
     const action=(url,label,extra={})=>link(url,label,{className:'anchor',...extra})
     const coverName=row=>row.cover&&MIRROR+'/site-cover-'+encodeURIComponent(row.cover)
+    const skillHref=s=>{
+      const src=PACK.skillsMeta||{}
+      return src.repo&&src.commit?src.repo.replace(/\/$/,'')+'/blob/'+src.commit+'/'+s.path+'/SKILL.md':MIRROR+'/standard-portal.html#skills'
+    }
     function CardCover({row,online}){
       const [failed,setFailed]=useState(null)
       const saved=Object.hasOwn(PACK.covers,row.id)?PACK.covers[row.id]:null
@@ -290,7 +301,15 @@ window.__ModuleLoader__.load({
       const [state,setState]=useState(seed), [pending,setPending]=useState(false),[err,setErr]=useState(false)
       const [handoff,setHandoff]=useState(null), [handoffBusy,setHandoffBusy]=useState(false)
       const [filter,setFilter]=useState(''),[query,setQuery]=useState(''),[selected,setSelected]=useState('')
+      const [view,setView]=useState('games'),[skillQuery,setSkillQuery]=useState('')
       const busy=useRef(null), scroll=useRef(null)
+      const skills=PACK.skills||[], skillMeta=PACK.skillsMeta||{}
+      const router=skills.find(s=>s.name==='router')
+      const skillList=skills.filter(s=>s.name!=='router')
+      const skillCount=skillList.length
+      // The DSH conversation view scrolls an ancestor of .bl-sync, so reset both levels.
+      const toTop=()=>{const el=scroll.current;if(el){el.scrollTop=0;el.scrollIntoView?.({block:'start'})}}
+      const switchView=v=>{setHandoff(null);setSelected('');setView(v);toTop()}
       async function sync(){
         if(busy.current)return
         const controller=new AbortController()
@@ -327,7 +346,7 @@ window.__ModuleLoader__.load({
       const live=state.mode==='online'
       const hasKey=groups.some(g=>g.key===filter)
       const active=hasKey?filter:''
-      const choose=id=>{setHandoff(null);setSelected(id);if(scroll.current)scroll.current.scrollTop=0}
+      const choose=id=>{setHandoff(null);setSelected(id);toTop()}
       const row=groups.flatMap(g=>g.items).find(x=>x.id===selected)
       const needle=norm(query)
       const filtered=groups.filter(g=>!active||g.key===active).map(g=>({...g,matches:g.items.filter(x=>norm([x.name,x.id,x.label,x.search,...x.lines].join(' ')).includes(needle))}))
@@ -336,6 +355,12 @@ window.__ModuleLoader__.load({
       const status=pending?'正在检查网站更新…':err?
         (state.checked?'网站暂不可达 · 已保留上次同步目录 '+date:'网站暂不可达 · 显示安装包内的离线快照'):
         live?'已同步网站公开镜像 · '+date:state.checked?'上次同步目录 · '+date:'安装包内的离线快照'
+      const skillNeedle=norm(skillQuery)
+      const skillGroups=[...new Set(skillList.map(s=>s.group))].map(group=>{
+        const items=skillList.filter(s=>s.group===group)
+        return {group,matches:items.filter(s=>norm([s.name,s.description,group].join(' ')).includes(skillNeedle))}
+      })
+      const shownSkills=skillGroups.reduce((n,g)=>n+g.matches.length,0)
       async function prepareHandoff(game) {
         if(handoffBusy)return
         setHandoffBusy(true);setHandoff(null)
@@ -361,8 +386,39 @@ window.__ModuleLoader__.load({
           h('h3',null,x.name),h(GameQuality,{score:state.quality?.get(x.id),cached:state.mode!=='online'}),...x.lines.map((s,i)=>h('p',{key:i,className:'muted'},s)),
           btn('查看图纸',()=>choose(x.id),{'aria-label':'查看图纸：'+x.name}))
       }
+      const skillView=h('div',null,
+        h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏开发技能 · 插件 0.3.9'),
+        h('h1',null,'游戏开发技能库'),
+        h('p',null,'82 个游戏开发技能 + 1 个路由器，随图纸库插件一起安装。'),
+        h('section',{className:'panel',id:'skills-panel'},
+          h('h2',null,'已自动注册为 DSH 原生 skill，无需再单独安装'),
+          h('p',null,'启用图纸库插件后，这 82 个技能和 router 会出现在 DSH 的可用技能清单里。做游戏时直接对 DSH 描述需求（例如“用 Godot 做一个横版跳跃游戏”），AI 会用原生 skill 工具按需加载最相关的 1–3 个技能。'),
+          h('p',{className:'muted'},'例如：godot-gdscript、game-loop、platformer；加载后可直接读取技能自带的 references / scripts / assets。'),
+          h('p',{className:'muted'},'来源：awesome-gamedev-agent-skills · 版本 '+limitText(skillMeta.release,20)+' · commit '+limitText(skillMeta.commit,12)+' · '+limitText(skillMeta.license,20)+' · '+limitText(skillMeta.author,90)),
+          h('div',{className:'row'},
+            action(MIRROR+'/standard-portal.html#skills','在网站浏览全部技能'),
+            action(MIRROR+'/gamedev-agent-skills-'+encodeURIComponent(limitText(skillMeta.release,20))+'-'+encodeURIComponent(limitText(skillMeta.commit,8))+'.zip','下载技能库 ZIP'),
+            action(skillMeta.repo||'https://github.com/gamedev-skills/awesome-gamedev-agent-skills','上游 GitHub 仓库'))),
+        router&&h('section',{className:'panel',id:'skill-router'},
+          h('p',{className:'muted'},'先选路由器 · 再按任务加载'),
+          h('h2',null,'router'),
+          h('p',null,router.description),
+          link(skillHref(router),'查看 router 的 SKILL.md')),
+        h('input',{type:'search','aria-label':'搜索游戏开发技能',placeholder:'搜索技能名、引擎或主题，例如 godot / shader / save',value:skillQuery,onChange:e=>setSkillQuery(e.target.value)}),
+        h('p',{className:'muted','aria-live':'polite'},'显示 '+shownSkills+' / '+skillCount+' 个技能'),
+        shownSkills?skillGroups.filter(g=>g.matches.length).map(g=>h('section',{key:g.group},
+          h('h2',null,g.group+' · '+g.matches.length+' 个技能'),
+          h('div',{className:'skill-grid'},...g.matches.map(s=>h('article',{key:s.name,className:'skill','data-skill':s.name},
+            h('div',{className:'skill-head'},h('code',null,s.name),link(skillHref(s),'SKILL.md')),
+            h('p',{className:'muted'},s.description)))))):
+          h('p',{className:'panel'},'没有符合条件的技能。试试其他关键词或清空搜索。')
+      )
       return h('div',{className:'bl-sync',ref:scroll},h('style',null,css),
         h('div',{className:'shell'},
+          h('nav',{className:'row','aria-label':'切换图纸库内容'},
+            btn('游戏图纸 · '+state.total+' 款',()=>switchView('games'),{'aria-pressed':view==='games'}),
+            btn('游戏开发技能 · '+skillCount+' 个 + router',()=>switchView('skills'),{'aria-pressed':view==='skills'})),
+          view==='skills'?skillView:
           row?h('div',null,
             btn('返回分类',()=>choose('')),h('h1',null,row.name),h('p',{className:'muted'},row.label+' · 已验证的整作图纸'),
             h('section',{className:'panel'},h(CardCover,{row,online:live}),h(GameQuality,{score:state.quality?.get(row.id),cached:state.mode!=='online'}),...row.lines.map((s,i)=>h('p',{key:i},s)),
@@ -384,8 +440,14 @@ window.__ModuleLoader__.load({
                 h('textarea',{readOnly:true,rows:5,'aria-label':'经核对的导入指令',style:{width:'100%',marginTop:8},value:handoff.instruction})):null,
               h('p',{className:'muted'},'导入后的任务默认待人工确认。任务读取范围与模型需要读的图纸资料分开；网页更新不会静默改变已导入的版本。')
             )):
-          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块 · 插件 0.3.8'),h('h1',null,'应用开发图纸库'),
+          h('div',null,h('p',{className:'muted'},'AI 应用开发图纸库 · 游戏板块 · 插件 0.3.9'),h('h1',null,'应用开发图纸库'),
             h('p',{className:'muted'},'一个游戏，一张完整图纸。网站发布后自动刷新目录，不用再导入 JSON。'),
+            h('section',{className:'panel',id:'skills-entry','aria-labelledby':'skills-entry-title'},
+              h('p',{className:'muted'},'新板块 · 已随本插件安装'),
+              h('h2',{id:'skills-entry-title'},'游戏开发技能库 · '+skillCount+' 个 Skill + 路由器'),
+              h('p',null,'做游戏时，DSH 会按任务自动加载最相关的 1–3 个技能：Godot、Unity、Unreal、Bevy、Phaser、three.js、Roblox 等 12 个引擎，加上跨引擎学科、游戏类型与工作流。'),
+              h('p',{className:'muted'},'无需单独安装：启用本插件后，'+skillCount+' 个技能 + router 已注册为 DSH 原生 skill；在对话里直接描述游戏需求即可。'),
+              h('div',{className:'row'},btn('浏览 '+skillCount+' 个游戏技能 →',()=>switchView('skills'),{'aria-label':'浏览游戏开发技能库'}))),
             h('div',{className:'stats'},
               h('div',{className:'stat'},'已正式收录游戏',h('strong',null,state.total+' 款')),
               h('div',{className:'stat'},'完整可复现图纸',h('strong',null,state.total+' 张'))),
