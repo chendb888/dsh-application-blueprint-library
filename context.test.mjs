@@ -31,7 +31,9 @@ function hook(buf,options={}){
  return {tools,args:{game,sha256:sha},calls}
 }
 async function workspace(t){
- const cwd=await mkdtemp(join(fileURLToPath(new URL('../.tmp/',import.meta.url)),'blueprint-library-test-'))
+ const root=join(fileURLToPath(new URL('../.tmp/',import.meta.url)))
+ await mkdir(root,{recursive:true})
+ const cwd=await mkdtemp(join(root,'blueprint-library-test-'))
  t.after(()=>rm(cwd,{recursive:true,force:true}))
  return {cwd,exec:{agent:{session:{header:{cwd}}}},proj:join(cwd,'.dsh-project')}
 }
